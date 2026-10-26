@@ -8,7 +8,7 @@ E. H. Kennard, *Zur Quantenmechanik einfacher Bewegungstypen*,
   `https://archive.org/details/zeitschrift-fuer-physik-a-atoms-and-nuclei_1927_44`
 - Local original article: `kennard-uncertainty-1927-original.pdf`
 - Original article SHA-256:
-  `a2b7e1d4338645d84f1fbeb6801845d2f1836483eab7b58cc14aaf83e4f8ad4d`
+  `5d7bc1b025125317a94c388b6fd4395c6c05a992514c8a2f7ef3333d5f6351b8`
 
 The local file is the complete original German article extracted from journal
 pages 326-352 of the archived volume. It retains stable journal pagination.
@@ -44,4 +44,46 @@ The derived equation (27) is a prepared-state dispersion statement. The
 subsequent discussion of joint observations is a distinct interpretive route.
 The mathematical input obligations remain explicit: finite moments,
 differentiability, integrability, boundary decay, Fourier moment identities,
-and integration by parts. Original PDF and OCR bytes are unchanged.
+and integration by parts. That historical review left the then-current PDF and OCR bytes unchanged.
+The current PDF replacement is documented below; the OCR is retained.
+
+## Replacement provenance, 2026-10-25
+
+The user-approved replacement of `kennard-uncertainty-1927-original.pdf` is a
+newly reproducible derivative of the original scan, installed in the configured
+reference cache. It contains 27 pages (1,238,569 bytes).
+
+- Source download: <https://archive.org/download/zeitschrift-fuer-physik-a-atoms-and-nuclei_1927_44/zeitschrift-fuer-physik-a-atoms-and-nuclei_1927_44.pdf>
+- Download SHA-256: `09e23b532b1063bb7633e678b4afe8a1b92f77f54605d11622b0c5263f864ce5`
+- Selected source PDF pages (one-based, inclusive): 342-368.
+- Retained printed pagination: 326–352.
+- Current PDF SHA-256: `5d7bc1b025125317a94c388b6fd4395c6c05a992514c8a2f7ef3333d5f6351b8`
+
+Reproduction uses qpdf 12.4.2. The verified run invoked its official QPDFJob C
+API from the pikepdf 10.17.0 distribution with the same arguments as this
+command. Save the source URL as `source-download.pdf`, verify its download
+checksum above, then run:
+
+```sh
+qpdf --warning-exit-0 --empty --deterministic-id --pages source-download.pdf 342-368 -- kennard-uncertainty-1927-original.pdf
+```
+
+The PDF passed `qpdf --check`; a second deterministic extraction reproduced the
+current checksum. Every selected page's decoded content streams, image streams,
+forms and page boxes were compared with the source. Rendered boundary pages
+were inspected by the recovery agent. These artifact checks do not establish
+human semantic review of the physics or Lean formalization.
+
+Printed pages 326 and 352 establish the title and closing
+discussion/acknowledgement boundaries. The previously documented
+equation-reading discrepancy remains unresolved; this recovery does not correct
+the source text.
+
+### Historical recovery note
+
+The former PDF checksum
+`a2b7e1d4338645d84f1fbeb6801845d2f1836483eab7b58cc14aaf83e4f8ad4d` is retained
+only as historical recovery evidence; it is not the current artifact checksum.
+The former bytes were not recovered. Default qpdf output was observed to vary
+in its PDF IDs, but this does not prove that IDs alone explain the unavailable
+former file. The current derivative uses `--deterministic-id`.

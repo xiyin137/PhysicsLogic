@@ -148,3 +148,14 @@ in every nonzero channel. This is our inference test, not a converse or a
 calibration-error analysis attributed to Callen and Welton. The different
 state is excluded only at the declared inverse temperature. The original PDF
 and production forward definitions are unchanged; human review is pending.
+
+## Recovery Verification, 2026-10-25
+
+The publisher PDF was downloaded through an authenticated institutional browser
+session from the APS article page at `https://link.aps.org/doi/10.1103/PhysRev.83.34`.
+Its SHA-256 exactly matches the repository's original pinned artifact:
+`60962680a28fa433bd27b1ac68316b57db36c630339a02b56852f6316f7079c4`.
+The restored file contains 7 PDF pages, covering original journal
+pages 34–40, and is 641,781 bytes. The downloaded bytes
+were preserved without PDF rewriting. The original source artifact and prior
+scientific review records are unchanged by this exact-hash restoration.

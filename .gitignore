@@ -1,0 +1,4 @@
+# Keep third-party publication PDFs in the local reference archive.
+# Commit source URLs, bibliographic records, and checksum pins instead.
+/references/**/*.[pP][dD][fF]
+/references/**/*.[pP][dD][fF].*

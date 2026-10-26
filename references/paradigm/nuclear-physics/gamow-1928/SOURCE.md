@@ -27,7 +27,7 @@ journal pages 204-212.
 ## Checksums
 
 ```text
-2b4e445210e0ea5301ec2eae2b5f1bf512347a8d8734e96946a4195b8c1c2a56  gamow-1928-original.pdf
+a765781a018d3199f51f8abd3dfaa4d415047d4826d308b176e9807bbd13e17b  gamow-1928-original.pdf
 3c62c069a01454076f02ece672e5c636c61695585dd05c05e08e9bd3105a3604  gamow-1928-ocr.txt
 ```
 
@@ -83,8 +83,8 @@ distinct source inputs.
 
 Journal pp. 211-212 were rechecked visually for the reference Coulomb
 intercept, positive equation-(7) slope, approximation qualifications, and
-comparison with empirical rates. The original files and their checksums
-above are unchanged. `LogRateComparison.lean` introduces an explicit
+comparison with empirical rates. That historical recheck left the then-current artifact bytes unchanged;
+the current PDF replacement is documented below. `LogRateComparison.lean` introduces an explicit
 reference-rate calibration and a sufficient strict signal-over-error
 condition for deriving actual rate order. These are logical refinements of
 the approximation argument, not numerical error bounds certified in the
@@ -101,3 +101,43 @@ requires a separate representation premise; no repeated-measurement or
 first-exit rule is derived from the one-time wave alone. The normalized
 two-state revival control tests precisely that unqualified identification
 and is not presented as Gamow's open nuclear-resonance solution.
+
+## Replacement provenance, 2026-10-25
+
+The user-approved replacement of `gamow-1928-original.pdf` is a newly
+reproducible derivative of the original scan, installed in the configured
+reference cache. It contains 9 pages (317,977 bytes).
+
+- Source download: <https://archive.org/download/zeitschrift-fuer-physik-a-atoms-and-nuclei_1928_51/zeitschrift-fuer-physik-a-atoms-and-nuclei_1928_51.pdf>
+- Download SHA-256: `4b5bf5922fb6a7866f579ce3bff295c387e4729f839c628cd6c8138ea23b1032`
+- Selected source PDF pages (one-based, inclusive): 212-220.
+- Retained printed pagination: 204–212.
+- Current PDF SHA-256: `a765781a018d3199f51f8abd3dfaa4d415047d4826d308b176e9807bbd13e17b`
+
+Reproduction uses qpdf 12.4.2. The verified run invoked its official QPDFJob C
+API from the pikepdf 10.17.0 distribution with the same arguments as this
+command. Save the source URL as `source-download.pdf`, verify its download
+checksum above, then run:
+
+```sh
+qpdf --warning-exit-0 --empty --deterministic-id --pages source-download.pdf 212-220 -- gamow-1928-original.pdf
+```
+
+The PDF passed `qpdf --check`; a second deterministic extraction reproduced the
+current checksum. Every selected page's decoded content streams, image streams,
+forms and page boxes were compared with the source. Rendered boundary pages
+were inspected by the recovery agent. These artifact checks do not establish
+human semantic review of the physics or Lean formalization.
+
+The title on printed page 204 and closing acknowledgements on page 212 were
+inspected. Faint or degraded portions of the source scan, particularly on the
+final page, are retained without enhancement.
+
+### Historical recovery note
+
+The former PDF checksum
+`2b4e445210e0ea5301ec2eae2b5f1bf512347a8d8734e96946a4195b8c1c2a56` is retained
+only as historical recovery evidence; it is not the current artifact checksum.
+The former bytes were not recovered. Default qpdf output was observed to vary
+in its PDF IDs, but this does not prove that IDs alone explain the unavailable
+former file. The current derivative uses `--deterministic-id`.

@@ -7,7 +7,7 @@ Mathematiker-Vereinigung*, B. G. Teubner, Leipzig and Berlin, 1909.
 
 ## Archived File
 
-- `minkowski-1908-original-compressed.pdf`: size-optimized derivative of the
+- `minkowski-1908-original-compressed.pdf`: losslessly optimized PDF-container derivative of the
   complete 26-page Carnegie Mellon University scan of the original German
   Teubner separate print. No pages or textual content were removed.
 
@@ -29,7 +29,7 @@ the primary source for pagination and provenance.
 ## Checksum
 
 ```text
-e8c8f8b5a31d03d93ba2c215287dc935ba098d8461a7da77c209f2432a4725b0  minkowski-1908-original-compressed.pdf
+91abe446eb179df3fbb804e0ab14dd409c979d461dcf7b83dd9ed904db75fa68  minkowski-1908-original-compressed.pdf
 ```
 
 The formalization follows sections I-V. It distinguishes the finite-c group,
@@ -89,3 +89,44 @@ Only the causal-coordinate sector in one selected inertial frame is realized
 here. The selected numerical proper-time/boost readout does not establish a
 universal interpretation of worldline derivatives, forces, or frame changes.
 Human semantic review remains pending.
+
+## Replacement provenance, 2026-10-25
+
+The user-approved replacement of `minkowski-1908-original-compressed.pdf` is a
+newly reproducible derivative of the original scan, installed in the configured
+reference cache. It contains 26 pages (13,036,568 bytes).
+
+- Source download: <http://iiif.library.cmu.edu/file/Posner_530.11_M66R_1909/Posner_530.11_M66R_1909.pdf>
+- Download SHA-256: `83efd2d83fc0845d64013464331c651407ad65bc8eed341687ba4610cf41ca1d`
+- Selected source PDF pages (one-based, inclusive): 1-26.
+- Retained printed pagination: lecture pages 1-14 plus covers and paratext.
+- Current PDF SHA-256: `91abe446eb179df3fbb804e0ab14dd409c979d461dcf7b83dd9ed904db75fa68`
+
+Reproduction uses qpdf 12.4.2. The verified run invoked its official QPDFJob C
+API from the pikepdf 10.17.0 distribution with the same arguments as this
+command. Save the source URL as `source-download.pdf`, verify its download
+checksum above, then run:
+
+```sh
+qpdf source-download.pdf --object-streams=generate --deterministic-id minkowski-1908-original-compressed.pdf
+```
+
+The PDF passed `qpdf --check`; a second deterministic extraction reproduced the
+current checksum. Every selected page's decoded content streams, image streams,
+forms and page boxes were compared with the source. Rendered boundary pages
+were inspected by the recovery agent. These artifact checks do not establish
+human semantic review of the physics or Lean formalization.
+
+All 26 scan pages, including covers and publisher advertisements, are retained.
+The lecture starts on scan page 9 and ends on scan page 22, printed page 14.
+This is lossless PDF-container optimization; the historical compression recipe
+is unknown.
+
+### Historical recovery note
+
+The former PDF checksum
+`e8c8f8b5a31d03d93ba2c215287dc935ba098d8461a7da77c209f2432a4725b0` is retained
+only as historical recovery evidence; it is not the current artifact checksum.
+The former bytes were not recovered. Default qpdf output was observed to vary
+in its PDF IDs, but this does not prove that IDs alone explain the unavailable
+former file. The current derivative uses `--deterministic-id`.

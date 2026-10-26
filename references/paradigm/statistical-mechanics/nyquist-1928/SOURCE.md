@@ -73,3 +73,14 @@ experimental records. The gas/receiver kinetic-theory calculation remains
 the author's expected but unperformed alternative, and the experimental
 indistinguishability statement remains a source-scoped assessment rather
 than equality of the two mathematical predictions.
+
+## Recovery Verification, 2026-10-25
+
+The publisher PDF was downloaded through an authenticated institutional browser
+session from the APS article page at `https://link.aps.org/doi/10.1103/PhysRev.32.110`.
+Its SHA-256 exactly matches the repository's original pinned artifact:
+`b9b6b7592e93eaa36997a883d3fd3ead6c2b1621b6ab4bdf98e769e89d7e3055`.
+The restored file contains 4 PDF pages, covering original journal
+pages 110–113, and is 204,215 bytes. The downloaded bytes
+were preserved without PDF rewriting. The original source artifact and prior
+scientific review records are unchanged by this exact-hash restoration.

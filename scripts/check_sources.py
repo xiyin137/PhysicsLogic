@@ -71,7 +71,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/fluid-physics/kolmogorov-1941-local-structure/kolmogorov-1941-local-structure-english-translation.txt":
         "e1132ab1305d175f8f7c540ceef4d542c9d716582d3088cc78afc17798456325",
     "references/paradigm/fluid-mechanics/prandtl-1904/prandtl-1904-original-german.pdf":
-        "1bdf75e2941c68c55a6989e472b821aecaa723f10cced48b4a3b1df69c4270c0",
+        "6e5abc7d47c999353b0c187f431c08e49b8c4737c006eb6555770bbb17e620fb",
     "references/paradigm/fluid-mechanics/prandtl-1904/prandtl-1904-original-german.txt":
         "cca3f6a7438e795a438f2f4ac624aec2037302ad388b389f70ea25cc62df119c",
     "references/paradigm/fluid-mechanics/prandtl-1904/prandtl-1904-naca-translation.pdf":
@@ -79,7 +79,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/fluid-mechanics/prandtl-1904/prandtl-1904-naca-translation.txt":
         "3d816f58b34738823aaa9aebdd034a391b198e7ec4d188f28636ac0cb15f395a",
     "references/paradigm/fluid-mechanics/blasius-1908/1908_blasius_grenzschichten_original.pdf":
-        "4b725919f174156731dd59bc874307fc7bfb582b55d9b2a377c62ef626e68410",
+        "96277168b07eaa1635872a94e04e9b2ace6082feb9110723601b77d8f743469c",
     "references/paradigm/fluid-mechanics/blasius-1908/1908_blasius_grenzschichten_original.txt":
         "64a4310e1d4638b55c4f100cc5efef53522c0fd703dc2f06fb8a418e10ec3e16",
     "references/paradigm/fluid-mechanics/blasius-1908/1950_naca_tm_1256_translation.pdf":
@@ -87,7 +87,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/fluid-mechanics/blasius-1908/1950_naca_tm_1256_translation.txt":
         "634652dde4b0eacf54c43edecec1ea06015ab071167bc7ea7331dc81486e8bbd",
     "references/paradigm/quantum-dynamics/dirac-1933/dirac-1933.pdf":
-        "19c64ccf25395e2f86ddb4ee8746fbd3ad686c360bdb4818e3cc02d21c9e1452",
+        "c656aa46ab58407cedccfcc920148c0b61ea371648d922bd51a0b6192100b95d",
     "references/paradigm/quantum-dynamics/dirac-1933/dirac-1933-ocr.txt":
         "2f2a0c489b5515f17d57064a6fba9a296f12d89fcd4ee5c1910b7415717c3908",
     "references/paradigm/quantum-dynamics/feynman-1948/feynman-1948.pdf":
@@ -113,7 +113,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/quantum-foundations/wootters-zurek-1982/wootters-zurek-1982.txt":
         "80ae3a117140891dc9ba710f175f51273581cbc0c2cfb8aa38de2019bd713da1",
     "references/paradigm/quantum-foundations/dieks-1982/dieks-1982.pdf":
-        "f96d1bc9336d9328393f6bb828c01e8e5fcf5b1fa0b83227ddbfafd23c91480d",
+        "cc9c81d2fa4c6b8fdca08d0f1b09557af7223ce904269c67ccd4335aa8e54338",
     "references/paradigm/quantum-foundations/dieks-1982/dieks-1982.txt":
         "3f09137c3ed41f29581516ec1ac8a7ff88801a287ad63d4b79b8d3a79b0a87fb",
     "references/paradigm/condensed-matter/laughlin-1981/laughlin-1981.pdf":
@@ -331,11 +331,11 @@ PRIMARY_SOURCES = {
     "references/paradigm/nuclear/blatt-jackson-1949/blatt-jackson-1949-original.pdf":
         "e6f6c128e2ff13024ee52ba6bf5d5080684b0f90a8dd267cb393d3bc8660b940",
     "references/paradigm/nuclear-physics/gamow-1928/gamow-1928-original.pdf":
-        "2b4e445210e0ea5301ec2eae2b5f1bf512347a8d8734e96946a4195b8c1c2a56",
+        "a765781a018d3199f51f8abd3dfaa4d415047d4826d308b176e9807bbd13e17b",
     "references/paradigm/nuclear-physics/gamow-1928/gamow-1928-ocr.txt":
         "3c62c069a01454076f02ece672e5c636c61695585dd05c05e08e9bd3105a3604",
     "references/paradigm/nuclear-physics/gurney-condon-1928/gurney-condon-1928-original.pdf":
-        "8d65e8354f02dc87c8cddc948ad4fd90bb4db7925ad4917433c0139bc770e9a8",
+        "4a78374fecd68721ffba3ab23bfaeac9a83fb51daff99999e44e4a8892ad328d",
     "references/paradigm/nuclear-physics/gurney-condon-1928/gurney-condon-1928-ocr.txt":
         "4cc5de71a1faad31494b05cea3a7a01cd28a5f6cbe0fb2893fcdf9f118638acc",
     "references/paradigm/classical-mechanics/miller-1964/miller-1964.pdf":
@@ -379,7 +379,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/astrophysics/chandrasekhar-1931/chandrasekhar-1931-original.txt":
         "42b884ff17b9ba7c96cf821898bec64e18e4400e6f75e240506643e3e0ce71cd",
     "references/paradigm/astrophysics/chandrasekhar-1931/eddington-1926-polytropic-mass-original.pdf":
-        "ec2d0e2045e9d8790324cbfcccfa91e1e582c6fe65cafc33ba872ae81770f5e6",
+        "9ec6e3bcc98685c06d3765773dcd4a5fab7cff4ac47952bb000345f893b13c50",
     "references/paradigm/astrophysics/chandrasekhar-1931/eddington-1926-polytropic-mass-original.txt":
         "4674c57e481a5a44937cc7415dd7be5e7c5f898a55d057bac7bd92fecf750ad0",
     "references/paradigm/astrophysics/oppenheimer-volkoff-1939/oppenheimer-volkoff-1939-original.pdf":
@@ -449,7 +449,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/statistical-mechanics/kubo-1957/kubo-1957-ocr.txt":
         "bf7bfe56ef78ccbc539bda7c21878e8c3833968f5816f2a3bd2bddd6a8762ecc",
     "references/paradigm/statistical-mechanics/nakano-1956/nakano-1956.pdf":
-        "7e485192835d6cb42166ff5d5074d40cb7d2b1d03294406a188d45c7ec37966f",
+        "bf3bc9373f3f169f264ce5028f7240c6517a3863f1a71a8a56cd960497d16cff",
     "references/paradigm/statistical-mechanics/nakano-1956/nakano-1956-ocr.txt":
         "e612aa529397209100580e83daf503f5c939a33255599789f008a8a49c444efb",
     "references/paradigm/atomic-molecular-optical/majorana-1932/majorana-1932-original.pdf":
@@ -487,7 +487,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/quantum-mechanics/aharonov-bohm-1959/aharonov-bohm-1959.pdf":
         "b45637d30d32793825a168ea742df9197642d3452aada86386e5fba829086894",
     "references/paradigm/quantum-mechanics/heisenberg-uncertainty-1927/heisenberg-uncertainty-1927-original.pdf":
-        "ddf7cb9f4410a24fd7fd06a52960605f8d84cf3ea76870d9c324b0fe4cfe4695",
+        "6a60f7d5dd51862d2e7bd880a2b64fe41e37bd03459f77fde998318859a870a3",
     "references/paradigm/quantum-mechanics/heisenberg-uncertainty-1927/heisenberg-uncertainty-1927-nasa-translation.pdf":
         "2d6a19e8f6df69757860e9646e3b04fa94ecd0682a1bca8b437667deca1f977c",
     "references/paradigm/quantum-mechanics/heisenberg-uncertainty-1927/heisenberg-uncertainty-1927-ocr.txt":
@@ -501,11 +501,11 @@ PRIMARY_SOURCES = {
     "references/paradigm/quantum-mechanics/ozawa-2003/ozawa-2003-v1.txt":
         "fa5bcd0ff2428f8224bae9748d2df6b4776a3ec5d086b2235594f7b06cacd3e3",
     "references/paradigm/quantum-mechanics/kennard-uncertainty-1927/kennard-uncertainty-1927-original.pdf":
-        "a2b7e1d4338645d84f1fbeb6801845d2f1836483eab7b58cc14aaf83e4f8ad4d",
+        "5d7bc1b025125317a94c388b6fd4395c6c05a992514c8a2f7ef3333d5f6351b8",
     "references/paradigm/quantum-mechanics/kennard-uncertainty-1927/kennard-uncertainty-1927-ocr.txt":
         "192461dd6d86841979181fb1761b4f474329086ac4e1441a8f4d3b5d67a97b38",
     "references/paradigm/quantum-mechanics/robertson-uncertainty-1929/robertson-uncertainty-1929-original.pdf":
-        "d400b0906157f2dd5f79fc201440efe7cf414eb6de4a7f0839e6a944f600b816",
+        "fd14a277958a301aee98407624a8aa3a68c828e7b7b0b2d3e48055fe61e659b6",
     "references/paradigm/quantum-mechanics/robertson-uncertainty-1929/robertson-uncertainty-1929-ocr.txt":
         "059df0b16b135a038cfad9d75d020ea91795729803381e914b12388ff5b23bda",
     "references/paradigm/classical-mechanics/hannay-1985/hannay-1985.pdf":
@@ -517,7 +517,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/classical-mechanics/zabusky-kruskal-1965/zabusky-kruskal-1965.pdf":
         "805f7ef2580a8a6400e8b09b42fea8c20d2b72ad3c4ba26fa031487304431159",
     "references/paradigm/classical-mechanics/korteweg-de-vries-1895/korteweg-de-vries-1895-original.pdf":
-        "33fd2a2cd2b6a3a8e60daec4b33586d2e3de139f4047fa9f6e5723dab8912614",
+        "8fddc518dabefe535b6f4468ac65912c5a8eda8397e7c5fdefe00568b93e763d",
     "references/paradigm/classical-mechanics/korteweg-de-vries-1895/korteweg-de-vries-1895-ocr.txt":
         "add3cc0556df20196d56d1258126b3c7cc512e024ea7b6ee67bb88bd88b31abf",
     "references/paradigm/statistical-mechanics/einstein-brownian-1905/einstein-brownian-1905.pdf":
@@ -537,7 +537,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/condensed-matter/haldane-1983/haldane-1983.pdf":
         "a81533dc607fb6e241ec80d48a8651623be23334af9785f3674587799134f31f",
     "references/paradigm/condensed-matter/tknn-1982/openalex-metadata.json":
-        "e7cd4b4de584f7603c53b846f8f0a6d470af22bcd355cfb006f5b93acffb241b",
+        "e576152c7d6cc82cb271341fa328b031f09dab2ae6a59d5e702a0f1d5639729d",
     "references/paradigm/condensed-matter/haldane-1988/haldane-1988-original.pdf":
         "c124d38ba41a30d747abb6fed2977bb731693802cbf5630b602b8f759881f8e6",
     "references/paradigm/condensed-matter/haldane-1988/openalex-metadata.json":
@@ -585,7 +585,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/condensed-matter/hastings-koma-2006/hastings-koma-2006-v3.txt":
         "9299f0f13eb268fe5f4fe8e96961bdaedc8c2d8acab6eeb11615bddd1c8fb298",
     "references/paradigm/condensed-matter/tknn-1982/tknn-1982-original.pdf":
-        "1ed67cbcdc6074fbd944ba046c7a7990aaa55a9d1491ad6a786b2c31f40deb1d",
+        "5eabfb16d67159b8cea867912961567d167e8a806198f018a5a324969aadf361",
     "references/paradigm/condensed-matter/tknn-1982/tknn-1982-original.txt":
         "6a7875b00f9189151a50e9783cda02faa26b0c0d966a34909b009e19ea3f2adb",
     "references/paradigm/condensed-matter/tknn-1982/tknn-1982-original-ocr.txt":
@@ -619,7 +619,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/qft-curved-spacetime/parker-1969/parker-1969-original.pdf":
         "7bf14b3f6fee2572178fe0f4dcfa2fc5355af0a563dc65e6fccbb01fa55addea",
     "references/paradigm/qft-curved-spacetime/hawking-1975/hawking-1975-original.pdf":
-        "a634bc0f6ac3495aeeb21ae4120a23a8c77effb71bfc1c2ee1b203a83342f664",
+        "8f5a49c2ecd68d86efbcdada228c7f56ce27dfe32bfb78c660b396de4b281943",
     "references/paradigm/black-hole-thermodynamics/bekenstein-1973/bekenstein-1973-original.pdf":
         "54ea4b4922bd052b930be8c56a3ef6ab789888d086c05ab294ab4261142b9422",
     "references/paradigm/nuclear/ordonez-ray-vankolck-1995/ordonez-ray-vankolck-1995-v3.ps.gz":
@@ -703,7 +703,7 @@ PRIMARY_SOURCES = {
     "references/paradigm/cosmology/weinberg-1987/weinberg-1987.pdf":
         "b0da3842d4bfc78a7baa8fcc8dbfc1d8de61ccfb448848c4a2653f4c6f2ea4f6",
     "references/paradigm/cosmology/friedmann-1922/friedmann-1922-original.pdf":
-        "fa09f9fdb3c853d0b4f63611eb6331794a2bb0f83914a67bdbdf162a285394eb",
+        "e5dd1369eaf8ebc4415994598f00e3477323888fe49f9a850416cc67fa767aab",
     "references/paradigm/cosmology/friedmann-1922/friedmann-1922-ocr.txt":
         "f8278a9e6ae47d5ec36e11fc5ac6a6baec51b40aaf632f5da0718da1faf5c6d0",
     "references/paradigm/cosmology/lemaitre-1927/lemaitre-1927-original.pdf":
@@ -747,9 +747,9 @@ PRIMARY_SOURCES = {
     "references/paradigm/spacetime/einstein-special-relativity-1905/einstein-1905-original.pdf":
         "5b368b416cd283e0995e6385fba3dbc45494585143ffd4a361f05b3e3a06d4ad",
     "references/paradigm/spacetime/minkowski-raum-zeit-1908/minkowski-1908-original-compressed.pdf":
-        "e8c8f8b5a31d03d93ba2c215287dc935ba098d8461a7da77c209f2432a4725b0",
+        "91abe446eb179df3fbb804e0ab14dd409c979d461dcf7b83dd9ed904db75fa68",
     "references/paradigm/quantum-mechanics/born-collisions-1926/born-1926-original.pdf":
-        "fa2688a569f7196adddb5011e2bbc5517783bd419a2fb45d1b9e6606584e02c3",
+        "d6ef4b69339cac4edaea5752b287651bff407afd89a12808c8ed9e51c833b997",
     "references/paradigm/string-theory/rocek-verlinde-duality-1991/rocek-verlinde-9110053v1.pdf":
         "ff30837fe14b6d30653f91a5eaf4dc72e3cdd85cc711a2c8d5a1431baa16b927",
     "references/paradigm/string-theory/rocek-verlinde-duality-1991/rocek-verlinde-9110053v1.tex.gz":
@@ -763,11 +763,11 @@ PRIMARY_SOURCES = {
     "references/paradigm/string-theory/de-la-ossa-quevedo-duality-1992/de-la-ossa-quevedo-9210021v2.tex":
         "21de5da076149a8ca76fc20e2fb0b17296811b9f6c70c5e06fd8c838d70a8976",
     "references/paradigm/classical-mechanics/hamilton-general-method-1834/hamilton-1834-original-article.pdf":
-        "aa338112296e21f76e93a56848625dbf9e3a86e1b34061225391a3937689e27e",
+        "1ea525902b8f48092d5c47e6018d10dd104c71fad79353891cb68c0680870e5a",
     "references/paradigm/classical-mechanics/hamilton-general-method-1834/hamilton-1834-ocr.txt":
         "17b97a46e160a34949c73a18116ea972550ceed694b995bec486fe81496c4d23",
     "references/paradigm/classical-mechanics/jacobi-reduction-1837/jacobi-1837-original-article.pdf":
-        "bbf0e35ea1eec90dfc27f5325c288c1b2713da25720d98a5cd400be9e62c63eb",
+        "ba460475a1c15f64dd014b75bc8de4681b778dc0b220fe5f4c39b1c3c34a16a0",
     "references/paradigm/classical-mechanics/jacobi-reduction-1837/jacobi-1837-ocr.txt":
         "3a09dbb3f747dccf268982371f074acf33c3ca7385492207054dd016f4289674",
     "references/paradigm/string-theory/townsend-supermembrane-1995/townsend-supermembrane-1995-arxiv.pdf":

@@ -15,7 +15,7 @@ Mathematical Union's scan of the original proceedings:
 - extracted PDF pages: 494-501 of the scan, corresponding to printed pages
   484-491
 - local file: `prandtl-1904-original-german.pdf`
-- SHA-256: `1bdf75e2941c68c55a6989e472b821aecaa723f10cced48b4a3b1df69c4270c0`
+- SHA-256: `6e5abc7d47c999353b0c187f431c08e49b8c4737c006eb6555770bbb17e620fb`
 
 The original paper refers to a separately bound photographic plate. The IMU
 scan does not include that plate. Its twelve photographs are retained in the
@@ -64,8 +64,8 @@ edge-pressure-gradient mismatch are explicit sufficient conditions added
 to make the approximation commitments precise. They are not attributed to
 Prandtl as a proved uniform Navier-Stokes limit. Small pressure values do
 not, without additional longitudinal control, justify matching their
-streamwise derivatives. The original PDF and extracted-text artifacts are
-unchanged.
+streamwise derivatives. That historical recheck did not change the PDF or extracted text; the
+current PDF replacement is documented below.
 
 ## Singular-Limit Scope Recheck
 
@@ -95,3 +95,43 @@ steady reduction. Its pointwise and uniform-away limits, moving interior
 observation, and wall-shear/inner-diffusion contrast test the distinction between
 small viscosity and uniformly negligible viscous effects. They do not prove
 the source's separated-flow-pattern claim or a general inviscid-limit theorem.
+
+## Replacement provenance, 2026-10-25
+
+The user-approved replacement of `prandtl-1904-original-german.pdf` is a newly
+reproducible derivative of the original scan, installed in the configured
+reference cache. It contains 8 pages (816,788 bytes).
+
+- Source download: <https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1904/ICM1904.ocr.pdf>
+- Download SHA-256: `b6de32319f83be506329a2a711c76d41d5e256de45f557ec7a91c66edb5169e3`
+- Selected source PDF pages (one-based, inclusive): 494-501.
+- Retained printed pagination: 484–491.
+- Current PDF SHA-256: `6e5abc7d47c999353b0c187f431c08e49b8c4737c006eb6555770bbb17e620fb`
+
+Reproduction uses qpdf 12.4.2. The verified run invoked its official QPDFJob C
+API from the pikepdf 10.17.0 distribution with the same arguments as this
+command. Save the source URL as `source-download.pdf`, verify its download
+checksum above, then run:
+
+```sh
+qpdf --warning-exit-0 --empty --deterministic-id --pages source-download.pdf 494-501 -- prandtl-1904-original-german.pdf
+```
+
+The PDF passed `qpdf --check`; a second deterministic extraction reproduced the
+current checksum. Every selected page's decoded content streams, image streams,
+forms and page boxes were compared with the source. Rendered boundary pages
+were inspected by the recovery agent. These artifact checks do not establish
+human semantic review of the physics or Lean formalization.
+
+The title and final printed page 491 were inspected. The separate photographic
+plate is absent from this IMU scan; the NACA translation remains the documented
+reading aid for that plate.
+
+### Historical recovery note
+
+The former PDF checksum
+`1bdf75e2941c68c55a6989e472b821aecaa723f10cced48b4a3b1df69c4270c0` is retained
+only as historical recovery evidence; it is not the current artifact checksum.
+The former bytes were not recovered. Default qpdf output was observed to vary
+in its PDF IDs, but this does not prove that IDs alone explain the unavailable
+former file. The current derivative uses `--deterministic-id`.

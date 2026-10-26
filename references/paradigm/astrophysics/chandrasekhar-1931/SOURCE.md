@@ -38,7 +38,7 @@ the resulting excerpt. All five original page images were inspected.
 
 - Excerpt: `eddington-1926-polytropic-mass-original.pdf` (5 pages, 2,329,317 bytes)
 - Reading extraction: `eddington-1926-polytropic-mass-original.txt`
-- SHA-256 excerpt: `ec2d0e2045e9d8790324cbfcccfa91e1e582c6fe65cafc33ba872ae81770f5e6`
+- SHA-256 excerpt: `9ec6e3bcc98685c06d3765773dcd4a5fab7cff4ac47952bb000345f893b13c50`
 - SHA-256 text: `4674c57e481a5a44937cc7415dd7be5e7c5f898a55d057bac7bd92fecf750ad0`
 
 ## Verified Physical Content
@@ -90,4 +90,45 @@ pressure after dropping it, and derives their ratio `(1+f)^(-4/3)` within
 the selected relativistic pressure law. The model coefficient is derived
 from `h`, `c`, `mu`, and `H`; its printed numerical report is separate.
 No finite-electron-mass, thermal, or numerical-calibration error bound is
-asserted by this reconstruction. The two original artifact hashes are unchanged.
+asserted by this reconstruction. That recheck left the Chandrasekhar article's PDF and text hashes unchanged.
+
+## Replacement provenance, 2026-10-25
+
+The user-approved replacement of `eddington-1926-polytropic-mass-original.pdf`
+is a newly reproducible derivative of the original scan, installed in the
+configured reference cache. It contains 5 pages (2,329,317 bytes).
+
+- Source download: <https://upload.wikimedia.org/wikipedia/commons/9/91/Eddington_-_The_Internal_Constitution_of_the_Stars%2C_1926.pdf>
+- Download SHA-256: `c8b8d4a1c10c31fed06e24d6952d1125a4d4702ab95beb4000f1f451333e442a`
+- Selected source PDF pages (one-based, inclusive): 91-95.
+- Retained printed pagination: 79–83.
+- Current PDF SHA-256: `9ec6e3bcc98685c06d3765773dcd4a5fab7cff4ac47952bb000345f893b13c50`
+
+Reproduction uses qpdf 12.4.2. The verified run invoked its official QPDFJob C
+API from the pikepdf 10.17.0 distribution with the same arguments as this
+command. Save the source URL as `source-download.pdf`, verify its download
+checksum above, then run:
+
+```sh
+qpdf --warning-exit-0 --empty --deterministic-id --pages source-download.pdf 91-95 -- eddington-1926-polytropic-mass-original.pdf
+```
+
+The PDF passed `qpdf --check`; a second deterministic extraction reproduced the
+current checksum. Every selected page's decoded content streams, image streams,
+forms and page boxes were compared with the source. Rendered boundary pages
+were inspected by the recovery agent. These artifact checks do not establish
+human semantic review of the physics or Lean formalization.
+
+This five-page excerpt begins with Chapter IV, Polytropic Gas Spheres, and ends
+on printed page 83 with Table 6 and the cited mass relation. It is an excerpt,
+not the entire book. The downloaded source requires xref reconstruction; the
+derivative passes qpdf checking.
+
+### Historical recovery note
+
+The former PDF checksum
+`ec2d0e2045e9d8790324cbfcccfa91e1e582c6fe65cafc33ba872ae81770f5e6` is retained
+only as historical recovery evidence; it is not the current artifact checksum.
+The former bytes were not recovered. Default qpdf output was observed to vary
+in its PDF IDs, but this does not prove that IDs alone explain the unavailable
+former file. The current derivative uses `--deterministic-id`.

@@ -11,7 +11,7 @@ Max Born, "Quantenmechanik der Stossvorgaenge," *Zeitschrift fuer Physik*
   <https://archive.org/details/zeitschrift-fur-physik-vol-38>
 - Archived file: `born-1926-original.pdf`
 - SHA-256:
-  `fa2688a569f7196adddb5011e2bbc5517783bd419a2fb45d1b9e6606584e02c3`
+  `d6ef4b69339cac4edaea5752b287651bff407afd89a12808c8ed9e51c833b997`
 - Pages: 25
 - Size: 894,620 bytes
 
@@ -42,4 +42,45 @@ and distinguish:
 - practical indeterminism without exclusion of hidden parameters;
 - the expected but unresolved radiation extension.
 
-Downloaded and verified on 2026-06-13.
+The historical source record documented download and verification on
+2026-06-13. The current replacement is documented below.
+
+## Replacement provenance, 2026-10-25
+
+The user-approved replacement of `born-1926-original.pdf` is a newly
+reproducible derivative of the original scan, installed in the configured
+reference cache. It contains 25 pages (894,620 bytes).
+
+- Source download: <https://archive.org/download/zeitschrift-fur-physik-vol-38/Zeitschrift%20f%C3%BCr%20Physik%20vol%2038.pdf>
+- Download SHA-256: `8afe5d4d68e9d4880756ec619dbca7fb46c0874952c3ba84113717d08c3b7025`
+- Selected source PDF pages (one-based, inclusive): 821-845.
+- Retained printed pagination: 803–827.
+- Current PDF SHA-256: `d6ef4b69339cac4edaea5752b287651bff407afd89a12808c8ed9e51c833b997`
+
+Reproduction uses qpdf 12.4.2. The verified run invoked its official QPDFJob C
+API from the pikepdf 10.17.0 distribution with the same arguments as this
+command. Save the source URL as `source-download.pdf`, verify its download
+checksum above, then run:
+
+```sh
+qpdf --warning-exit-0 source-download.pdf --deterministic-id --pages . 821-845 -- born-1926-original.pdf
+```
+
+The PDF passed `qpdf --check`; a second deterministic extraction reproduced the
+current checksum. Every selected page's decoded content streams, image streams,
+forms and page boxes were compared with the source. Rendered boundary pages
+were inspected by the recovery agent. These artifact checks do not establish
+human semantic review of the physics or Lean formalization.
+
+Printed pages 803 and 827 establish the boundaries of the full 25-page German
+article. The source document metadata is retained by the command above; no
+later translation or preliminary communication is substituted.
+
+### Historical recovery note
+
+The former PDF checksum
+`fa2688a569f7196adddb5011e2bbc5517783bd419a2fb45d1b9e6606584e02c3` is retained
+only as historical recovery evidence; it is not the current artifact checksum.
+The former bytes were not recovered. Default qpdf output was observed to vary
+in its PDF IDs, but this does not prove that IDs alone explain the unavailable
+former file. The current derivative uses `--deterministic-id`.
