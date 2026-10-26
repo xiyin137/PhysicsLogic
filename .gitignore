@@ -2,3 +2,6 @@
 # Commit source URLs, bibliographic records, and checksum pins instead.
 /references/**/*.[pP][dD][fF]
 /references/**/*.[pP][dD][fF].*
+
+# Lean build products and local companion-inventory extraction caches.
+/.lake/

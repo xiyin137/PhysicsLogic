@@ -18,6 +18,8 @@ from check_proof_trust import lean_declaration_matches, strip_lean_comments_and_
 from lean_source_contracts import LeanSourceIndex
 from paper_route_details import route_detail_errors
 from paper_semantic_ledger import semantic_list_errors
+from companion_inventory import load_paper_inventories
+from companion_inventory_html import inventory_errors
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -185,6 +187,8 @@ class EditionParser(HTMLParser):
         self.hrefs: list[str] = []
         self.code_fragments: list[str] = []
         self.headings: list[str] = []
+        self.abstract_containers = 0
+        self.source_discipline_containers = 0
         self.metadata_values: list[str] = []
         self.in_code = False
         self.code_parts: list[str] = []
@@ -196,6 +200,11 @@ class EditionParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        if ("abstract" in (attributes.get("class") or "").split()
+                or attributes.get("id") in {"abstract", "paper-abstract"}):
+            self.abstract_containers += 1
+        if "source-discipline" in (attributes.get("class") or "").split():
+            self.source_discipline_containers += 1
         element_id = attributes.get("id")
         if element_id:
             self.ids.append(element_id)
@@ -6756,18 +6765,21 @@ def lean_source_code_names(sources: str) -> set[str]:
     return names
 
 
-def audit_edition(stem: str, html_name: str) -> list[str]:
+def audit_edition(stem: str, html_name: str, *, meaning_inventory: dict | None = None) -> list[str]:
     errors: list[str] = []
     path = EDITIONS_ROOT / html_name
     if not path.is_file():
         return [f"{stem}: missing {html_name}"]
 
     text = path.read_text()
+    if meaning_inventory is not None:
+        errors.extend(f"{stem}: {error}" for error in inventory_errors(text, meaning_inventory))
     parser = EditionParser()
     parser.feed(text)
     if parser.stack:
         parser.errors.append("unclosed tags: " + ", ".join(parser.stack))
     errors.extend(f"{stem}: {error}" for error in parser.errors)
+    errors.extend(f"{stem}: {error}" for error in paper_boilerplate_errors(parser))
     errors.extend(f"{stem}: {error}" for error in displayed_equation_errors(stem, parser))
     errors.extend(f"{stem}: {error}" for error in selected_state_scope_errors(stem, parser))
     errors.extend(f"{stem}: {error}" for error in symmetry_role_scope_errors(stem, parser))
@@ -6824,7 +6836,10 @@ def audit_edition(stem: str, html_name: str) -> list[str]:
         errors.append(f"{stem}: missing local links: {', '.join(sorted(missing_files))}")
 
     sources = source_text(stem)
-    missing_names = sorted(lean_code_names(parser, stem) - lean_source_code_names(sources))
+    # The companion inventory contains elaborated imported and generated names,
+    # checked against Lean above rather than the paper's lexical source tokens.
+    extracted_names = {item["name"] for item in meaning_inventory["nodes"]} if meaning_inventory else set()
+    missing_names = sorted(lean_code_names(parser, stem) - lean_source_code_names(sources) - extracted_names)
     if missing_names:
         errors.append(f"{stem}: code names absent from Lean sources: {', '.join(missing_names)}")
 
@@ -6851,21 +6866,29 @@ def audit_edition(stem: str, html_name: str) -> list[str]:
     return errors
 
 
-def abstract_placement_errors(css: str) -> list[str]:
-    """Guard the owned placement rule, not the CSS cascade or rendered layout."""
-    uncommented = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
-    rules = re.findall(
-        r"(?:^|(?<=}))\s*\.abstract\s*>\s*:not\(\s*h2\s*\)\s*{([^{}]*)}",
-        uncommented,
-    )
-    if len(rules) != 1:
-        return ["paper.css: expected one direct abstract-body placement rule"]
-    declarations = [item.strip() for item in rules[0].split(";") if item.strip()]
-    if len(declarations) != 1 or not re.fullmatch(
-        r"grid-column\s*:\s*-2\s*/\s*-1", declarations[0]
-    ):
-        return ["paper.css: abstract body must occupy the last explicit grid column"]
+def abstract_content_errors(document: str | EditionParser) -> list[str]:
+    """Paper companions expose substance directly, without a separate abstract."""
+    if isinstance(document, str):
+        parser = EditionParser()
+        parser.feed(document)
+    else:
+        parser = document
+    if parser.abstract_containers or any(heading.casefold() == "abstract" for heading in parser.headings):
+        return ["paper abstracts are omitted; keep definitions and arguments in the main text"]
     return []
+
+
+def paper_boilerplate_errors(document: str | EditionParser) -> list[str]:
+    """Reject abstract/boilerplate boxes while retaining ordinary physical prose."""
+    if isinstance(document, str):
+        parser = EditionParser()
+        parser.feed(document)
+    else:
+        parser = document
+    errors = abstract_content_errors(parser)
+    if parser.source_discipline_containers:
+        errors.append("source-discipline boxes are omitted; retain physical qualifications in the main text")
+    return errors
 
 
 def main() -> int:
@@ -6879,8 +6902,13 @@ def main() -> int:
 
     catalog = json.loads(CATALOG_PATH.read_text())
     papers = active_papers()
+    try:
+        meaning_inventories = load_paper_inventories(papers)
+    except (OSError, ValueError) as error:
+        print(f"Cannot derive complete paper meaning inventories: {error}", file=sys.stderr)
+        return 1
     editions = {entry["paper"]: entry for entry in catalog["editions"]}
-    errors = abstract_placement_errors((EDITIONS_ROOT / "paper.css").read_text())
+    errors: list[str] = []
     inventory_totals: Counter[str] = Counter()
 
     for stem in papers:
@@ -6893,7 +6921,7 @@ def main() -> int:
         errors.append("catalog entries without active papers: " + ", ".join(extra))
 
     for stem, entry in sorted(editions.items()):
-        errors.extend(audit_edition(stem, entry["html"]))
+        errors.extend(audit_edition(stem, entry["html"], meaning_inventory=meaning_inventories.get(stem)))
         edition_path = EDITIONS_ROOT / entry["html"]
         if edition_path.is_file():
             errors.extend(f"{stem}: {error}" for error in route_detail_errors(
@@ -6954,7 +6982,7 @@ def main() -> int:
         f"displayed route-record fields, and independent fidelity inventory checks "
         f"({inventory_totals['fidelityBoundaryCount']} physical boundaries)."
     )
-    print("Abstract placement source contract passes; rendered layout is not audited.")
+    print("Paper editions contain no abstract or source-discipline boxes.")
     return 0
 
 

@@ -137,13 +137,13 @@ private def expandDisplayLets (expr : Expr) : MetaM Expr :=
       | .letE _ _ rhs body _ => .visit (body.instantiate1 rhs)
       | _ => .continue)
 
-private def display (expr : Expr) (explicit : Bool) : MetaM String := do
+private def display (expr : Expr) (explicit : Bool) (showProofTerms : Bool := true) : MetaM String := do
   let options := (← getOptions)
     |>.setBool `pp.fullNames explicit
     |>.setBool `pp.explicit explicit
     |>.setBool `pp.universes explicit
     |>.setBool `pp.notation (!explicit)
-    |>.setBool `pp.proofs explicit
+    |>.setBool `pp.proofs (explicit && showProofTerms)
     |>.set `pp.maxDepth (100000 : Nat)
     |>.set `pp.maxSteps (1000000 : Nat)
   -- Additional opens only affect the readable form, never the explicit reference form.
@@ -334,7 +334,8 @@ private structure Inspected where
 
 /-- Proof bodies are separate from meanings. Predicate bodies are retained:
 the type of a proposition-valued definition is Sort, not a proposition. -/
-private def inspectNode (env : Environment) (module name : Name) : MetaM Inspected := do
+private def inspectNode (env : Environment) (module name : Name)
+    (includeProofReferences : Bool := true) (includeAppliedPredicates : Bool := true) : MetaM Inspected := do
   let some constant := env.checked.get.find? name
     | throwError "Missing elaborated declaration {name}"
   let proofValued ← Meta.isProp constant.type
@@ -376,7 +377,7 @@ private def inspectNode (env : Environment) (module name : Name) : MetaM Inspect
       dependencies := dependencies.push parent.structName |>.push parent.projFn
   let unique := dependencies.foldl (fun (set : Std.HashSet Name) value => set.insert value) {}
   let orderedDependencies := sortedNames unique.toArray
-  let proofDependencies ← match proofValued, body constant with
+  let proofDependencies ← match includeProofReferences && proofValued, body constant with
     | true, some value => expressionDependencies value
     | _, _ => pure #[]
   let proofSet := proofDependencies.foldl (fun (set : Std.HashSet Name) value => set.insert value) {}
@@ -402,14 +403,15 @@ private def inspectNode (env : Environment) (module name : Name) : MetaM Inspect
       ("constructorTelescope", ← statementParts ctor.type)]
   if proofValued then
     values := values ++ [("statement", ← statementParts constant.type),
-      ("localStatementContext", ← localStatementContext constant.type),
-      ("appliedPredicates", ← appliedPredicates module constant.type)]
+      ("localStatementContext", ← localStatementContext constant.type)]
+    if includeAppliedPredicates then
+      values := values ++ [("appliedPredicates", ← appliedPredicates module constant.type)]
   if let some ranges ← findDeclarationRanges? name then
     values := values ++ [("sourceLine", toJson ranges.range.pos.line)]
   if let some value := meaningBody then
     values := values ++ [
       ("body", toJson (← display value false)),
-      ("explicitBody", toJson (← display value true))]
+      ("explicitBody", toJson (← display value true includeProofReferences))]
   return { json := Json.mkObj values, meaning := orderedDependencies, proof := orderedProof }
 
 def inspect (module displayNamespace : Name) (roots : Array Name) : MetaM Json := do
@@ -471,6 +473,61 @@ def inspect (module displayNamespace : Name) (roots : Array Name) : MetaM Json :
       fun name => boundaries[name]!)),
     ("nodes", toJson (ordered.map fun name => (nodes[name]!).json))]
 
+
+/-- Discover every declaration owned by the selected semantic modules, including unused
+helpers and generated instances. Follow only meaning dependencies, never proof bodies.
+The conservative inventory does not claim that declarations are independent choices. -/
+def inspectInventory (modules : Array Name) : MetaM Json := do
+  let env ← getEnv
+  if modules.isEmpty then throwError "An inventory requires at least one semantic module"
+  let module := modules[0]!
+  let roots := sortedNames <| env.constants.toList.toArray.filterMap fun (name, _) =>
+    if modules.contains (owner env name) then some name else none
+  if roots.isEmpty then throwError "No declarations found in inventory modules {modules}"
+  let mut pending := roots
+  let mut nodes : Std.HashMap Name Json := {}
+  let mut boundaries : Std.HashMap Name Json := {}
+  while !pending.isEmpty do
+    let name := pending.back!
+    pending := pending.pop
+    if nodes.contains name || boundaries.contains name then continue
+    let some constant := env.checked.get.find? name
+      | throwError "Unknown inventory dependency {name}"
+    if !owned env module name && !modules.contains (owner env name) then
+      boundaries := boundaries.insert name <| Json.mkObj [
+        ("name", toJson name.toString), ("module", toJson (owner env name).toString),
+        ("kind", toJson (kind constant)),
+        ("type", toJson (← display constant.type false)),
+        ("explicitType", toJson (← display constant.type true))]
+    else
+      let node ← inspectNode env module name false false
+      let origin := owner env name
+      let role := if origin == Name.str module "SourceMap" then "source-map"
+        else if origin == Name.str module "Coverage" then "coverage-interpretation"
+        else if origin == Name.str module "Fidelity" then "fidelity-ledger-and-boundaries"
+        else if modules.contains origin then "paper-semantics"
+        else "shared-project-meaning"
+      let mut details := node.json.setObjVal! "sourceRole" (toJson role)
+      if let some documentation ← findDocString? env name then
+        details := details.setObjVal! "docString" (toJson documentation)
+      nodes := nodes.insert name details
+      pending := pending ++ node.meaning
+      if nodes.size % 250 == 0 then
+        IO.eprintln s!"PHYSICSLOGIC_INVENTORY_PROGRESS|{module}: {nodes.size} declarations extracted"
+  return Json.mkObj [
+    ("schemaVersion", toJson (1 : Nat)),
+    ("module", toJson module.toString),
+    ("modules", namesJson modules),
+    ("scope", toJson "All declarations owned by the paper main module and every helper, source-map, coverage-interpretation and fidelity module, together with transitive project meaning dependencies. Includes unused local definitions, structures, inherited restrictions, constructors, instances, coercions, theorem statements and assumptions, and auxiliary interpretation/provenance choices. Proof bodies are excluded; declaration counts are not counts of independent physical assumptions."),
+    ("humanSemanticApproval", toJson false),
+    ("externalDefinitionsExpanded", toJson false),
+    ("definitionProofTermsElided", toJson true),
+    ("roots", namesJson roots),
+    ("externalNodes", toJson ((sortedNames (boundaries.toArray.map Prod.fst)).map
+      fun name => boundaries[name]!)),
+    ("nodes", toJson ((sortedNames (nodes.toArray.map Prod.fst)).map
+      fun name => nodes[name]!))]
+
 end MeaningInspection
 
 private def takeDisplayOpens : List String → List Name × List String
@@ -480,6 +537,48 @@ private def takeDisplayOpens : List String → List Name × List String
   | rest => ([], rest)
 
 unsafe def main (arguments : List String) : IO UInt32 := do
+  if let "--inventory-batch" :: moduleNames := arguments then
+    if moduleNames.isEmpty then throw <| IO.userError "Usage: --inventory-batch PAPER_MODULE [HELPER_MODULE...]"
+    if moduleNames.eraseDups != moduleNames then
+      throw <| IO.userError "Duplicate inventory module"
+    let modules := moduleNames.toArray.map String.toName
+    let mut groups : Std.HashMap String (Array Name) := {}
+    for name in moduleNames do
+      let parts := name.splitOn "."
+      unless parts.length >= 3 && parts.take 2 == ["PhysicsLogic", "Papers"] do
+        throw <| IO.userError s!"Not a paper semantic module: {name}"
+      let paper := String.intercalate "." (parts.take 3)
+      groups := groups.insert paper ((groups[paper]?.getD #[]).push name.toName)
+    initSearchPath (← findSysroot)
+    enableInitializersExecution
+    let env ← importModules (modules.map fun name => { module := name }) {}
+      (leakEnv := true) (loadExts := true)
+    let papers := groups.toArray.map Prod.fst |>.qsort (· < ·)
+    for paper in papers do
+      let selected := groups[paper]!
+      unless selected.contains paper.toName do
+        throw <| IO.userError s!"Missing main paper module: {paper}"
+      let ordered := #[paper.toName] ++ selected.filter (· != paper.toName)
+      let report ← (MeaningInspection.inspectInventory ordered).run'
+        |>.toIO' { fileName := "<meaning-inventory>", fileMap := default,
+                   currNamespace := paper.toName, maxRecDepth := 10000, maxHeartbeats := 0 } { env }
+      IO.println s!"PHYSICSLOGIC_SEMANTIC_INVENTORY|{report.compress}"
+      (← IO.getStdout).flush
+    return 0
+  if let "--inventory" :: moduleNames := arguments then
+    if moduleNames.isEmpty then throw <| IO.userError "Usage: --inventory MODULE [HELPER_MODULE...]"
+    if moduleNames.eraseDups != moduleNames then
+      throw <| IO.userError "Duplicate inventory module"
+    initSearchPath (← findSysroot)
+    enableInitializersExecution
+    let modules := moduleNames.toArray.map String.toName
+    let env ← importModules (modules.map fun name => { module := name }) {}
+      (leakEnv := true) (loadExts := true)
+    let report ← (MeaningInspection.inspectInventory modules).run'
+      |>.toIO' { fileName := "<meaning-inventory>", fileMap := default,
+                 currNamespace := modules[0]!, maxRecDepth := 10000, maxHeartbeats := 0 } { env }
+    IO.println report.compress
+    return 0
   let (requestedNamespace, arguments) := match arguments with
     | "--display-namespace" :: name :: rest => (some name, rest)
     | _ => (none, arguments)

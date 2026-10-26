@@ -332160,7 +332160,7 @@ nuclear_shell_source_evidence_specs = {
         "reader_fragments": (
             f"Primary semantic theorems "
             f"({paper_semantic_inventory('Mayer1949')['primaryTheoremCount']})",
-            "Finite witnesses.",
+            "unit one-body and residual-interaction energies",
             "20/18 assignment counts", "not historical measurements",
         ),
     },
@@ -332239,7 +332239,7 @@ nuclear_shell_source_evidence_specs = {
         "reader_fragments": (
             f"Primary semantic theorems "
             f"({paper_semantic_inventory('HaxelJensenSuess1949')['primaryTheoremCount']})",
-            "Finite witnesses.",
+            "Unit nuclear-range, radius, one-body energy, and residual-interaction values are logical countermodels",
             "r=4 to r=3 f7/2 regrouping", "not original measurements",
         ),
     },

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPendingReview } from "./test_semantic_review_status.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -80,7 +81,7 @@ export async function checkLocalStatementContexts(page, paths, screenshots) {
       await article.locator(".local-statement-context > summary").click();
       assert.deepEqual(await article.locator(".local-value").allTextContents(),
         context.entries.filter(entry => entry.defined).map(entry => entry.value));
-      assert.match(await article.locator(".review-status").textContent(), /pending/);
+      await assertPendingReview(page, root.root, article);
       await page.locator("#meaning-view").click();
       const direct = context.entries.flatMap((entry, index) => entry.defined ?
         entry.valueReferences.declarations.map(name => ({ index, name })) : [])

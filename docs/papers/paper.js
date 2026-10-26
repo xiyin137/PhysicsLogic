@@ -26,7 +26,7 @@
       term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
     );
     const pattern = new RegExp(escaped.join("|"), "gi");
-    const excluded = "a, code, pre, script, style, .source-anchor, .equation, .postulate, .resolution, .scope-box, .audit-disclosure, .route-details, .appendix-section, [data-concept-definition], .paper-footer, .toc";
+    const excluded = "a, code, pre, script, style, #human-review-inventory, #companion-details-panel, .source-anchor, .equation, .postulate, .resolution, .scope-box, .audit-disclosure, .route-details, .appendix-section, [data-concept-definition], .paper-footer, .toc";
     const linkedDestinationsByScope = new WeakMap();
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(node) {

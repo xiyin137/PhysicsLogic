@@ -1302,8 +1302,8 @@ console.log('Explicit fields, binding roles, unknown metadata, missing counterpa
                            "note-text", "notebook-storage", "notebook-message", "notebook-count",
                            "notebook-entries", "export-notebook", "notebook-file"):
             self.assertEqual(html.count(f'id="{identifier}"'), 1)
-        self.assertIn("Inspection notebook (not approval)", html)
-        self.assertIn("Nothing here changes the repository's human-review ledger.", html)
+        self.assertIn("Notes and questions", html)
+        self.assertNotIn("Nothing here changes the repository's human-review ledger.", html)
         self.assertTrue(all(node["review"]["status"] == "pending" for node in report["nodes"]))
         exported = html.split('<script type="application/json" id="graph-data">')[1].split('</script>')[0]
         self.assertEqual(json.loads(exported), before)
@@ -10206,7 +10206,8 @@ assert.ok(report.nodes.every(node => node.review.status === 'pending'));
         prepared = prepare_report(report, source_snapshot(ROOT), {"schemaVersion": 1, "records": []})
         html = render(prepared, HK_QUOTIENT_PAGE)
         self.assertIn("not a construction of continuum Coulomb wavefunctions", html)
-        self.assertIn("4 semantic-review exercises", html)
+        self.assertIn("Examples and distinctions", html)
+        self.assertEqual(len(prepared["reviewExercises"]), 4)
         self.assertTrue(all(node["review"]["status"] == "pending" for node in prepared["nodes"]))
 
     def test_density_definition_contracts_reject_compiled_physical_changes(self) -> None:
@@ -10854,7 +10855,8 @@ assert.ok(report.nodes.every(node => node.review.status === 'pending'));
             fixed["proofReferences"])
         prepared = prepare_report(report, source_snapshot(ROOT), {"schemaVersion": 1, "records": []})
         html = render(prepared, DENSITY_PAGE)
-        self.assertIn("8 semantic-review exercises", html)
+        self.assertIn("Examples and distinctions", html)
+        self.assertEqual(len(prepared["reviewExercises"]), 8)
         self.assertIn("not a continuum Coulomb system", html)
         self.assertIn('href="DensityVariational.html"', html)
         self.assertEqual(report["moduleSources"][DENSITY_MODULE],

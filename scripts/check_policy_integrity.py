@@ -8,6 +8,7 @@ import ast
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
 from dataclasses import dataclass, field
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -32,7 +33,8 @@ from check_external_consumer import (
 )
 from check_html_papers import (
     EditionParser,
-    abstract_placement_errors,
+    abstract_content_errors,
+    paper_boilerplate_errors,
     catalog_inventory_errors,
     displayed_equation_errors,
     displayed_inventory_errors,
@@ -59,6 +61,7 @@ from test_policy_line_index import regression_failures as exact_line_index_regre
 from test_production_source_discovery import regression_failures as source_discovery_regressions
 from test_paper_route_details import regression_failures as route_detail_regressions
 from test_paper_semantic_ledger import regression_failures as semantic_ledger_regressions
+from test_companion_inventory import regression_failures as companion_inventory_regressions
 from test_verification_snapshot import regression_failures as verification_snapshot_regressions
 from test_meaning_inspection import regression_failures as meaning_inspection_regressions
 from policy_forbidden_matcher import (
@@ -96,6 +99,10 @@ GOVERNANCE_SCRIPTS = (
     ROOT / "scripts" / "test_paper_route_details.py",
     ROOT / "scripts" / "paper_semantic_ledger.py",
     ROOT / "scripts" / "test_paper_semantic_ledger.py",
+    ROOT / "scripts" / "companion_inventory.py",
+    ROOT / "scripts" / "companion_inventory_html.py",
+    ROOT / "scripts" / "companion_source.py",
+    ROOT / "scripts" / "test_companion_inventory.py",
 )
 PORTFOLIO = ROOT / "scripts" / "paper_source_portfolios.json"
 TECHNICAL_COUNTERMODEL_MANIFEST = (
@@ -3743,8 +3750,51 @@ def html_reviewed_equation_regressions() -> list[str]:
             ("gamma_L(k)/omega_L(k) -&gt; 0 while ka -&gt; infinity, not zero", "small relative damping forces ka -&gt; 0"),
         ),
     }
+    duplicated_inventory_targets = {
+        ("Casimir1945", "not a fitted Hall conductor."): "eq-casimir-field-control",
+        ("Dirac1950", "The coefficients may be chosen locally"): "eq-canonical-source-closure",
+        ("Guth1981", "imported percolation calculation"): "eq-percolation",
+        ("Steane1996", "(-1)^(wt(j and l))"): "eq-normalized-cij",
+    }
     for stem, mutations in cases.items():
         markup = (ROOT / "docs" / "papers" / f"{stem}.html").read_text()
+        generated_ranges = []
+        valid_generated_blocks = True
+        for label in ("ASSETS", "INVENTORY", "PANEL"):
+            beginning = f"<!-- BEGIN PHYSICSLOGIC COMPANION {label}"
+            ending = f"<!-- END PHYSICSLOGIC COMPANION {label} -->"
+            if beginning not in markup and ending not in markup:
+                continue
+            pattern = re.compile(re.escape(beginning) + r" sha256=([0-9a-f]{64}) -->\n"
+                                 r"([\s\S]*?)\n" + re.escape(ending))
+            match = pattern.search(markup)
+            if (markup.count(beginning) != 1 or markup.count(ending) != 1 or match is None
+                    or sha256(match.group(2).encode()).hexdigest() != match.group(1)):
+                failures.append(f"{stem}: malformed companion block prevents authored-equation mutation")
+                valid_generated_blocks = False
+                break
+            generated_ranges.append((match.start(), match.end()))
+        if not valid_generated_blocks:
+            continue
+        if len(generated_ranges) != markup.count("<!-- BEGIN PHYSICSLOGIC COMPANION "):
+            failures.append(f"{stem}: unknown companion block prevents authored-equation mutation")
+            continue
+        generated_ranges.sort()
+        if any(left[1] > right[0] for left, right in zip(generated_ranges, generated_ranges[1:])):
+            failures.append(f"{stem}: overlapping companion blocks prevent authored-equation mutation")
+            continue
+
+        def authored_mutation(old: str, new: str) -> str | None:
+            # Exclude only validated generated copies from mutation selection;
+            # the complete document still enters the structural/equation audit.
+            matches = [match for match in re.finditer(re.escape(old), markup)
+                       if not any(start < match.end() and match.start() < stop
+                                  for start, stop in generated_ranges)]
+            if len(matches) != 1:
+                failures.append(f"{stem}: authored displayed-equation mutation target is not unique: {old}")
+                return None
+            match = matches[0]
+            return markup[:match.start()] + new + markup[match.end():]
 
         def errors(text: str) -> list[str]:
             parser = EditionParser()
@@ -3753,27 +3803,36 @@ def html_reviewed_equation_regressions() -> list[str]:
 
         failures.extend(f"{stem}: {error}" for error in errors(markup))
         for old, new in mutations:
-            if markup.count(old) != 1:
-                failures.append(f"{stem}: displayed-equation mutation target is not unique: {old}")
-            elif not errors(markup.replace(old, new, 1)):
+            mutated = authored_mutation(old, new)
+            if mutated is None:
+                continue
+            detected = errors(mutated)
+            if not detected:
                 failures.append(f"{stem}: incorrect displayed physics equation was accepted: {new}")
+            expected_element = duplicated_inventory_targets.get((stem, old))
+            if expected_element is not None:
+                if not any(old in markup[start:stop] for start, stop in generated_ranges):
+                    failures.append(f"{stem}: inventory-copy masking regression lacks its generated duplicate")
+                if any(markup[start:stop] not in mutated for start, stop in generated_ranges):
+                    failures.append(f"{stem}: authored mutation changed a generated companion block")
+                if not any(error.startswith(f"#{expected_element}:") for error in detected):
+                    failures.append(f"{stem}: inventory copy masked corruption in #{expected_element}")
         if stem == "WittenIndex1982":
-            nested = markup.replace(
-                "Gamma Q = -Q Gamma.", "Gamma Q = -<span>Q</span> Gamma.", 1
+            nested = authored_mutation(
+                "Gamma Q = -Q Gamma.", "Gamma Q = -<span>Q</span> Gamma."
             )
-            if errors(nested):
+            if nested is not None and errors(nested):
                 failures.append("WittenIndex1982: inline markup changed the complete trace equation")
         if stem == "Haldane1988":
-            nested = markup.replace("Delta n = nu e B", "Delta n = <span>nu</span> e B", 1)
-            if errors(nested):
+            nested = authored_mutation("Delta n = nu e B", "Delta n = <span>nu</span> e B")
+            if nested is not None and errors(nested):
                 failures.append("Haldane1988: nested inline markup changed equation extraction")
         if stem == "OregRefaelVonOppen2010":
-            nested = markup.replace(
+            nested = authored_mutation(
                 "i L = Q_plus; Q_plus_dag = Q_plus.",
                 "i <span>L</span> = Q_plus; Q_plus_dag = Q_plus.",
-                1,
             )
-            if errors(nested):
+            if nested is not None and errors(nested):
                 failures.append(
                     "OregRefaelVonOppen2010: inline markup changed the complete operator equation"
                 )
@@ -3782,26 +3841,109 @@ def html_reviewed_equation_regressions() -> list[str]:
 
 def html_abstract_placement_regressions() -> list[str]:
     failures = []
-    rule = ".abstract > :not(h2) { grid-column: -2 / -1; }"
-    for source in (rule, "/* ignored */\n" + rule,
-                   rule.replace("-2 / -1", "-2/* last column */ /\n-1")):
-        if abstract_placement_errors(source):
-            failures.append("abstract source contract rejected the last-column rule")
-    mutations = {
-        "missing rule": "",
-        "comment-only rule": "/* " + rule + " */",
-        "paragraphs only, missing wrapped body": rule.replace(":not(h2)", "p"),
-        "descendants instead of grid items": rule.replace(" > ", " "),
-        "automatic placement": rule.replace("-2 / -1", "auto"),
-        "desktop-only second column": rule.replace("-2 / -1", "2"),
-        "label column": rule.replace("-2 / -1", "1"),
-        "later overriding declaration": rule.replace("; }", "; grid-column: auto; }"),
-        "duplicate placement rule": rule + "\n.other { color: black; }\n" + rule,
-        "adjacent duplicate placement rule": rule + rule,
+    prose = '<p>Summary with <em>p</em> = <var>q</var><sub>0</sub> and <code>Model</code>.</p>'
+    content = ('<main><section id="definitions"><h2>Definitions</h2>'
+               '<p>Preserve the actual definition.</p><div class="equation" id="eq-one">x = y</div>'
+               '<svg><path d="M 0 0"/></svg></section></main>')
+    shell = '<html><head></head><body><header><h1>Paper</h1>{}</header>' + content + '</body></html>'
+    blocks = [
+        '<div class="abstract"><h2>Abstract</h2>' + prose + '</div>',
+        '<div class="abstract" id="paper-abstract"><h2>Abstract</h2><div>' + prose + '</div></div>',
+        '<div class="abstract" id="abstract"><h2>Abstract</h2>'
+        '<div style="display: grid; gap: 1rem;">' + prose + '</div></div>',
+    ]
+    expected = shell.format('')
+    for block in blocks:
+        source = shell.format(block)
+        if not abstract_content_errors(source):
+            failures.append("paper audit accepted a separate abstract")
+        result = sync_html_papers.remove_paper_abstract(source)
+        if result != expected or abstract_content_errors(result):
+            failures.append("abstract removal changed definitions/equations or failed to remove its block")
+        if sync_html_papers.remove_paper_abstract(result) != result:
+            failures.append("abstract removal is not idempotent")
+    for source in (expected, '<main><h2>Abstract algebra in the model</h2><p>Substance.</p></main>',
+                   '<!-- <div class="abstract"><h2>Abstract</h2></div> -->'):
+        if abstract_content_errors(source):
+            failures.append("no-abstract audit confused substantive text or a comment with an abstract")
+    block = blocks[0]
+    unsafe = {
+        "duplicate": shell.format(block + block),
+        "custom anchor": shell.format(block.replace('<p>', '<p id="keep">', 1)),
+        "custom comment": shell.format(block.replace('</div>', '<!-- keep -->' + '</div>')),
+        "custom diagram": shell.format(block.replace('</div>', '<svg><path/></svg></div>')),
+        "custom equation": shell.format(block.replace('</div>', '<div class="equation">x=y</div></div>')),
+        "unknown link": shell.format(block.replace('</p>', '<a href="notes.html">Keep notes</a></p>')),
+        "unrecognized heading": shell.format(block.replace('<h2>Abstract</h2>', '<h2>Definitions</h2>')),
+        "wrong location": '<main>' + block + '</main>',
+        "unclosed": shell.format(block.removesuffix('</div>')),
+        "incoming link": shell.format(blocks[1]) + '<a href="#paper-abstract">Jump</a>',
     }
-    for label, source in mutations.items():
-        if not abstract_placement_errors(source):
-            failures.append(f"abstract source contract accepted {label}")
+    for label, source in unsafe.items():
+        try:
+            sync_html_papers.remove_paper_abstract(source)
+        except ValueError:
+            continue
+        failures.append(f"abstract removal accepted {label}")
+    for source in ('<main><h2>Abstract</h2><p>Summary.</p></main>',
+                   '<section id="abstract"><p>Summary.</p></section>'):
+        if not abstract_content_errors(source):
+            failures.append("no-abstract audit accepted an unrecognized abstract form")
+    generic = (
+        '<p class="source-discipline"><strong>Source discipline.</strong> '
+        'This edition is derived only from '
+        '<a href="../../PhysicsLogic/Papers/Fixture.lean">the paper-local semantics</a>, '
+        '<a href="../../PhysicsLogic/Papers/Fixture/SourceMap.lean">the source map</a>, and '
+        '<a href="../../PhysicsLogic/Papers/Fixture/Coverage.lean">the exhaustive coverage proof</a>. '
+        'Imported mathematics and physical calculations remain explicit theorem hypotheses.</p>'
+    )
+    custom_body = (' The approximation requires <em>small</em> velocity, '
+                   '<span class="math">v<sup>2</sup> &lt; c<sup>2</sup></span>; '
+                   '<a href="source.html#equation">the source equation</a> supplies this bound.')
+    custom = '<p class="source-discipline"><strong>Source discipline.</strong>' + custom_body + '</p>'
+    finite_body = ' Unit energies are constructed examples, not measured nuclear levels.'
+    finite = '<p class="source-discipline"><strong>Finite witnesses.</strong>' + finite_body + '</p>'
+    source = shell.format(blocks[0] + generic + custom + finite)
+    cleaned = sync_html_papers.remove_paper_boilerplate(source)
+    expected_cleaned = expected.replace('<main>', '<main>\n<p>' + custom_body + '</p>\n<p>' + finite_body + '</p>\n')
+    if cleaned != expected_cleaned or paper_boilerplate_errors(cleaned):
+        failures.append("paper cleanup changed physical qualifications/citations or retained boilerplate")
+    if sync_html_papers.remove_paper_boilerplate(cleaned) != cleaned:
+        failures.append("combined paper cleanup is not idempotent")
+    for newline in ("\n", "\r\n"):
+        standalone = shell.format(newline + "  \t" + blocks[0] + " \t" + newline
+                                  + "    " + generic + "\t" + newline
+                                  + "    " + custom + " \t" + newline)
+        expected_standalone = shell.format(newline * 4).replace(
+            '<main>', '<main>\n<p>' + custom_body + '</p>\n')
+        result = sync_html_papers.remove_paper_boilerplate(standalone)
+        if result != expected_standalone:
+            failures.append("standalone removed boxes retained indentation or changed surrounding line endings")
+        if sync_html_papers.remove_paper_boilerplate(result) != result:
+            failures.append("standalone deleted-line whitespace cleanup is not idempotent")
+    inline = shell.format("\n    " + blocks[0] + '<p>Keep neighboring source text.</p>\n')
+    if sync_html_papers.remove_paper_abstract(inline) != shell.format(
+            '\n    <p>Keep neighboring source text.</p>\n'):
+        failures.append("abstract removal stripped indentation belonging to neighboring content")
+    in_place = expected.replace('</section>', finite + '</section>')
+    expected_in_place = expected.replace('</section>', '<p>' + finite_body + '</p></section>')
+    if sync_html_papers.remove_paper_boilerplate(in_place) != expected_in_place:
+        failures.append("main-text finite-witness qualification was moved or changed")
+    if not paper_boilerplate_errors(shell.format(generic)):
+        failures.append("paper audit accepted a source-discipline box")
+    for label, candidate in {
+        "custom root anchor": custom.replace('class="source-discipline"', 'class="source-discipline" id="keep"'),
+        "custom comment": custom.replace('</p>', '<!-- Keep this note. --></p>'),
+        "diagram": custom.replace('</p>', '<svg><path/></svg></p>'),
+        "unrecognized label": custom.replace('Source discipline.', 'Additional results.'),
+        "altered generic source link": generic.replace('Fixture.lean', 'Other.lean'),
+        "custom inline anchor": custom.replace('<em>', '<em id="keep">'),
+    }.items():
+        try:
+            sync_html_papers.remove_source_discipline(shell.format(candidate))
+        except ValueError:
+            continue
+        failures.append(f"source-box cleanup accepted {label}")
     return failures
 
 
@@ -4049,14 +4191,34 @@ def html_inventory_regressions() -> list[str]:
     fixture_routes = tuple(RouteDetails(f"route{index}", "fixture", (),
                                        (f"step{index}",), (f"claim{index}",))
                            for index in range(3))
+    from companion_inventory import validate_inventory
+    meaning_inventory = {
+        "schemaVersion": 1,
+        "module": "Fixture",
+        "modules": ["Fixture"],
+        "scope": "Synthetic declaration for the inventory-scope entry-point regression.",
+        "humanSemanticApproval": False,
+        "externalDefinitionsExpanded": False,
+        "roots": ["Fixture.definition"],
+        "nodes": [{"name": "Fixture.definition", "module": "Fixture",
+                   "kind": "definition", "proofValued": False,
+                   "type": "Nat", "explicitType": "Nat", "body": "0", "explicitBody": "0",
+                   "dependencies": ["Nat"], "proofReferences": [], "fields": [], "parents": []}],
+        "externalNodes": [{"name": "Nat", "module": "Init.Prelude",
+                           "kind": "inductive", "type": "Type", "explicitType": "Type"}],
+    }
+    validate_inventory(meaning_inventory)
+    selected_document = '<html><head></head><body>' + selected + '</body></html>'
+    synchronized_document = '<html><head></head><body>' + synchronized_selected + '</body></html>'
     with tempfile.TemporaryDirectory(prefix="physicslogic-html-scope-") as temporary:
         directory = Path(temporary)
         first = directory / "ScopeFirst.html"
         second = directory / "ScopeSecond.html"
         catalog_path = directory / "catalog.json"
-        first.write_text(selected)
+        first.write_text(selected_document)
         second.write_text(
-            '<main><span class="meta-value">7 formal non-implications</span></main>'
+            '<html><head></head><body><main><span class="meta-value">'
+            '7 formal non-implications</span></main></body></html>'
         )
         catalog_path.write_text(json.dumps({"inventory": {}, "editions": [], "summary": {}}))
         originals = {path: path.read_bytes() for path in (first, second, catalog_path)}
@@ -4068,6 +4230,9 @@ def html_inventory_regressions() -> list[str]:
             paper_semantic_inventory=lambda _stem: inventory,
             required_semantic_identifiers=lambda _stem: {},
             missing_identifier_groups=lambda _stem, _text: {},
+            load_paper_inventories=lambda papers: {
+                paper: meaning_inventory for paper in papers
+            },
             load_elaborated_routes=lambda _root, papers: {
                 paper: fixture_routes for paper in papers
             },
@@ -4085,7 +4250,7 @@ def html_inventory_regressions() -> list[str]:
                 if any(path.read_bytes() != original for path, original in originals.items()):
                     failures.append(f"rejected synchronization partially wrote its inputs: {flags!r}")
 
-            second.write_text(selected)
+            second.write_text(selected_document)
             for flags, expected_result in (([], 1), (["--write"], 0), ([], 0)):
                 stderr = io.StringIO()
                 with (
@@ -4095,17 +4260,21 @@ def html_inventory_regressions() -> list[str]:
                 ):
                     result = sync_html_papers.main()
                 if result != expected_result or stderr.getvalue():
-                    failures.append(f"reviewed synchronization workflow failed: {flags!r}")
-            expected_edition = sync_html_papers.synchronize_route_details(
-                synchronized_selected, fixture_routes
+                    failures.append(
+                        f"reviewed synchronization workflow failed: {flags!r}: "
+                        f"exit {result}, stderr {stderr.getvalue()!r}"
+                    )
+            expected_edition = sync_html_papers.synchronize_companion_inventory(
+                sync_html_papers.synchronize_route_details(synchronized_document, fixture_routes),
+                meaning_inventory,
             )
             if first.read_text() != expected_edition or second.read_text() != expected_edition:
                 failures.append("reviewed synchronization changed selected examples or missed certified counts")
-            if not first.read_text().startswith(synchronized_selected.removesuffix("</main>")):
+            if synchronized_selected.removeprefix("<main>").removesuffix("</main>") not in first.read_text():
                 failures.append("route-ledger insertion changed the existing selected-example content")
             catalog = json.loads(catalog_path.read_text())
             if (
-                catalog["inventory"]["fidelityBoundaryCount"] != 14
+                catalog["inventory"].get("fidelityBoundaryCount") != 14
                 or len(catalog["editions"]) != 2
                 or any(entry["semanticInventory"] != inventory for entry in catalog["editions"])
             ):
@@ -38345,6 +38514,7 @@ def main(*, full_source_reference: bool = False, keys_only: bool = False) -> int
     failures.extend(html_inventory_regressions())
     failures.extend(html_abstract_placement_regressions())
     failures.extend(semantic_ledger_regressions())
+    failures.extend(companion_inventory_regressions())
     failures.extend(route_detail_regressions())
     failures.extend(html_reviewed_equation_regressions())
     failures.extend(trusted_axiom_audit_regressions())

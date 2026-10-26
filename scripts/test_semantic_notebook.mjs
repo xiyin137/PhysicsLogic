@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPendingReview } from "./test_semantic_review_status.mjs";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -79,8 +80,8 @@ export async function checkInspectionNotebook(page, fixturePath, variants, scree
   await page.locator('#note-form button[type="submit"]').click();
   assert.equal(await page.locator(".notebook-entry").count(), 1);
   assert.equal(await page.locator("#note-text").inputValue(), "");
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
-  assert.match(await page.locator("#notebook-message").textContent(), /Human review status is unchanged/);
+  await assertPendingReview(page);
+  assert.equal(await page.locator("#notebook-message").textContent(), "Entry added to the notebook.");
   await page.reload(); await page.waitForSelector('html[data-semantic-graph-ready="true"]');
   assert.equal(await page.locator(".notebook-entry").count(), 1);
   await page.locator("#inspection-panel > summary").click();
@@ -117,7 +118,7 @@ export async function checkInspectionNotebook(page, fixturePath, variants, scree
   await upload(exported.replace('"semanticApproval":false', '"semanticApproval":true'));
   assert.match(await page.locator("#notebook-message").textContent(), /Import rejected/);
   assert.equal(await page.locator(".notebook-entry").count(), 3);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  await assertPendingReview(page);
   await page.locator('.notebook-entry[data-attachment="stale"] > summary').click();
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1100 });
@@ -162,7 +163,7 @@ export async function checkInspectionNotebook(page, fixturePath, variants, scree
   const fallbackDownload = page.waitForEvent("download"); await page.locator("#export-notebook").click();
   const fallback = await fallbackDownload;
   assert.equal(JSON.parse(await readFile(await fallback.path(), "utf8")).entries.length, 6);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  await assertPendingReview(page);
   assert.equal(await page.locator("#graph-data").evaluate(node => JSON.parse(node.textContent).nodes.every(item => item.review.status === "pending")), true);
   console.log("Inspection notebook passed: compiled predicate/inherited-field version changes, 21 rejected inputs/conflicts, immutable merge, browser reload, two-tab retention, storage failure with export, inert text, current/stale/absent scope, complete-view navigation and mobile layouts; no human approval recorded.");
 }

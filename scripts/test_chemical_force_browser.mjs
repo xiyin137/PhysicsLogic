@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPendingReview } from "./test_semantic_review_status.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -16,7 +17,7 @@ export async function checkChemicalForces(page, path, screenshots) {
     const node = report.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -91,7 +92,7 @@ export async function checkChemicalForces(page, path, screenshots) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").nth(1).textContent(), explicit ? node.explicitBody : node.body);
     }
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     if (name === "EquationThreeEightAt") {
       assert.match(node.body, /deltaA \+ deltaB \+ deltaC = 0/);
       await page.locator("#explicit").uncheck();

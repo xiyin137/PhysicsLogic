@@ -1400,6 +1400,18 @@ details > div {
     margin-top: 0.55rem;
   }
 
+  /* Long epistemic qualifiers remain readable without widening a narrow page. */
+  .theorem-box .status {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+
+  .theorem-box .status::before {
+    flex-shrink: 0;
+  }
+
   .notation-strip dl {
     grid-template-columns: 1fr;
   }

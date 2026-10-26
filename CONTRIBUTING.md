@@ -555,6 +555,78 @@ remainder control, or claim the legacy abstract calculation contract is discharg
 Human usability and semantic approval remain open; their absence does not
 prevent source-based agent review or repair of a known formalization gap.
 
+Paper companions omit abstracts and generic process notices. Their main text
+contains definitions, assumptions, equations, physical qualifications, and
+source citations. Review status and source hashes remain in the extraction
+metadata; displaying a declaration does not create a review record.
+
+Every paper HTML companion includes a visible **Definitions and assumptions** inventory in
+its main text. It lists the complete elaborated declaration census of the
+paper's main module, helpers, source map, coverage interpretation, and fidelity
+ledgers, together with their transitive project meaning dependencies. Source
+mappings and interpretation choices have a separate group: Lean can check a
+mapping's consistency, but cannot establish its faithfulness to the paper.
+Generated declarations are retained, so the inventory count is not a count of
+independent physical choices. Review pages list the union of the meaning dependencies of all their
+selected statements and exercises, including statements other than the initial
+selection. Their scope remains the selected arguments.
+Review pages retain their argument controls and inspector first; the
+**Definitions and assumptions** link near the top jumps to the complete
+inventory below that interactive area, within the main text.
+
+Click any inventory entry to open its details in the bottom panel. Relevant
+Lean code appears first: the complete authored definition or structure when
+its source span can be verified, or the exact elaborated specification when
+an authored declaration is unavailable. Generated fields and constructors can
+show their metadata-identified owning declaration. The panel does not send
+readers to an entire Lean file. Source excerpts are pinned to the extraction's
+source bytes; compiler declaration ranges are preferred, with a conservative
+indexed fallback. Surrounding imports, namespaces, section variables and
+notation may be outside the excerpt, so it is not a standalone Lean file.
+
+The panel also retains exact types, inherited constraints, constructors,
+selected instances, and all theorem parameters and hypotheses. Full theorem
+proofs remain outside the meaning inventory. Dependency links open the
+corresponding declaration. The explicit notation option exposes implicit
+arguments; Close or Escape returns focus to the entry. Paper inventories elide
+nested Lean-checked proof terms from elaborated definition bodies and label
+that omission explicitly. Original definition source excerpts retain those
+terms intact; toggling explicit notation does not rewrite the source excerpt.
+The inventory remains visible without JavaScript. Mathematical
+declarations outside the project are listed as external boundaries with their
+types, without expanding their bodies.
+
+Lean checks the formal specifications and proofs. Human review must establish
+whether the definitions, domains, hypotheses, and interpretation express the
+intended physics. The theorem statements in this inventory expose that review
+obligation; they do not reclassify checked proofs as unproved results. No
+inventory entry or successful extraction creates a human attestation.
+Axioms are labeled separately as trust boundaries: they have no Lean proof
+body. Generated `native_decide` axioms in source-map and coverage modules
+identify the native evaluator/compiler trust boundary. Other project and
+external axioms receive no compiler-origin claim. Their exact types remain
+visible; listing an axiom does not classify it as an independently checked
+proof or a physical assumption.
+
+`scripts/sync_html_papers.py --write` refreshes the paper inventories from Lean.
+Regenerate review pages afterward with `scripts/build_semantic_graph.py`, since
+their review fingerprints include the linked paper editions. The HTML audit
+compares the displayed inventory and its detail data with a fresh elaborated
+census, rather than accepting a count or a self-reported cached list. Focused
+regressions run with `python3 -B scripts/test_companion_inventory.py`; the
+separate browser command is `node scripts/test_companion_inventory_browser.mjs
+--all`, with optional `--screenshots` pointing outside the repository.
+
+Large detail records use deterministic gzip compression inside the HTML; the
+visible inventory is ordinary HTML. Opening compressed details requires a
+browser with `DecompressionStream` support. Compression preserves every
+extracted value, and the audit compares decoded records with fresh Lean output.
+Paper extraction uses the pinned Lean toolchain's native compiler and two
+isolated workers by default. Set `PHYSICSLOGIC_INVENTORY_JOBS` to an integer
+from 1 to 32 when the machine has sufficient memory. Native binaries and
+fingerprinted development caches live under ignored `.lake/`; standard checks
+still build and extract the inventories afresh.
+
 The **Complete project specification** tab displays the selected statement's
 entire project meaning closure, not its proof implementation or the whole
 original paper. Each declaration retains the same exact types, bodies, fields,

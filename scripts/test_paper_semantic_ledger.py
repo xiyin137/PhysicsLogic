@@ -34,7 +34,7 @@ def regression_failures() -> list[str]:
 
     surrounding = ('<p id="custom">Keep the physical qualifications &amp; caveats.</p>'
                    '<svg><path d="M 0 0"/></svg><!-- Keep this note. -->')
-    base = '<html><body><main>' + surrounding + '</main></body></html>'
+    base = '<html><head></head><body><main>' + surrounding + '</main></body></html>'
     standard = base.replace('</main>', '<details id="semantic-traceability"><summary>Ledger</summary>'
                             + ''.join(group(key, names) for key, names in expected.items())
                             + '</details></main>')
@@ -169,6 +169,12 @@ def regression_failures() -> list[str]:
     inventory["fidelityBoundaryCount"] = 1
     source = '\n'.join(f'def {name} := 0' for names in expected.values() for name in names)
     routes = (RouteDetails("entry6", "entry7", (), ("entry5",), ("entry4",)),)
+    meaning_inventory = {
+        "schemaVersion": 1,
+        "scope": "Synthetic declarations for the semantic-ledger entry-point regression.",
+        "nodes": [{"name": "Fixture.definition", "kind": "definition", "type": "Nat", "body": "0"}],
+        "externalNodes": [],
+    }
     with tempfile.TemporaryDirectory(prefix="physicslogic-semantic-ledger-") as temporary:
         directory = Path(temporary)
         first, second, catalog = (directory / name for name in ("First.html", "Second.html", "catalog.json"))
@@ -185,6 +191,7 @@ def regression_failures() -> list[str]:
                              active_papers=lambda: ["First", "Second"],
                              required_semantic_identifiers=lambda _stem: expected,
                              paper_semantic_inventory=lambda _stem: inventory,
+                             load_paper_inventories=lambda papers: {stem: meaning_inventory for stem in papers},
                              load_elaborated_routes=lambda _root, papers: {stem: routes for stem in papers})):
             errors = audit.audit_edition("First", "First.html")
             if not any("displayed identifiers disagree" in error for error in errors):

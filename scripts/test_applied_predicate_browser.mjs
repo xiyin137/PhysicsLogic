@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPendingReview } from "./test_semantic_review_status.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -25,7 +26,8 @@ export async function checkAppliedPredicates(page, paths, screenshots) {
         await page.locator("#explicit").setChecked(explicit);
         await page.locator("#detail .applied-predicates > summary").click();
         const text = (item, key) => item[explicit ? "explicit" + key[0].toUpperCase() + key.slice(1) : key];
-        assert.match(await page.locator("#detail .applied-predicates").textContent(), /not physical validation/);
+        assert.ok(expansions.entries.every(entry => entry.kernelChecked === true));
+        assert.equal(report.humanSemanticApproval, false);
         for (const width of [1440, 390, 320]) {
           await page.setViewportSize({ width, height: 1100 });
           const actual = await page.locator("#detail .applied-predicates").evaluate(panel =>
@@ -68,7 +70,7 @@ export async function checkAppliedPredicates(page, paths, screenshots) {
         const selector = local ? `[data-local-entry="${index}"]` : `.statement-part[data-part="${index}"]`;
         assert.equal(await page.locator("#detail " + selector).evaluate(element => element === document.activeElement), true);
       }
-      assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+      await assertPendingReview(page);
     }
     assert.equal(await page.locator("#graph-data").evaluate(node => JSON.stringify(JSON.parse(node.textContent))), before);
   }

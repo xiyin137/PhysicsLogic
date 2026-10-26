@@ -49,14 +49,14 @@
   function renderNotebook() {
     element("note-declaration").textContent = selected;
     element("note-scope").textContent = external.has(selected) ?
-      "External boundary: this note concerns only the displayed type. Any extraction-snapshot change requires reinspection; the external definition is not reviewed here." :
-      "Attached to this declaration's complete project meaning fingerprint. Meaning-dependency or owning-source changes require reinspection, including proof-only source edits.";
+      "External declaration: type only." : "";
+    element("note-scope").hidden = !external.has(selected);
     const draft = drafts.get(root.root + "\0" + selected);
     element("note-text").value = draft?.text || "";
     element("note-kind").value = draft?.kind || "observation";
     element("notebook-storage").textContent = storageUncertain ?
       "Browser storage could not be fully read or written. Keep this tab open and export the notebook. Existing stored entries have not been replaced." :
-      "Notebook entries are retained in this browser where storage is available. File-page storage may not be shared across pages and can be cleared by the browser; export for a portable backup.";
+      "Saved in this browser. Export to keep a portable copy.";
     element("notebook-storage").className = storageUncertain ? "notice" : "muted";
     element("notebook-message").textContent = noteMessage;
     const counts = { matching: 0, stale: 0, outside: 0 };
@@ -67,11 +67,8 @@
       entry.dataset.noteId = item.id; entry.dataset.attachment = attachment;
       const label = { matching: "Version matches this extraction", stale: "Needs reinspection", outside: "Outside this extraction" }[attachment];
       entry.append(make("summary", notebook.kinds[item.kind] + " | " + label + " | " + item.declaration),
-        make("p", item.text, "note-content"), make("p", "Recorded " + item.createdAt + " (unverified reader-supplied timestamp)", "muted"),
-        make("p", "Argument context: " + item.argument, "muted"),
-        make("p", "Scope: " + item.scope, "muted"),
-        make("p", "Recorded version: " + item.fingerprint, "fingerprint"),
-        make("p", "Extraction snapshot: " + item.sourceSnapshot, "fingerprint"));
+        make("p", item.text, "note-content"), make("p", "Recorded " + item.createdAt, "muted"),
+        make("p", "Argument: " + item.argument, "muted"));
       if (attachment !== "outside") {
         const button = make("button", "Inspect current declaration"); button.type = "button";
         button.onclick = () => {
@@ -84,7 +81,7 @@
     }
     element("notebook-count").textContent = notes.length + " entries: " + counts.matching +
       " version-matching, " + counts.stale + " needing reinspection, " + counts.outside +
-      " outside this extraction. These are note counts, not reviewed declarations or a completion score.";
+      " outside this extraction.";
     element("export-notebook").disabled = notes.length === 0;
   }
   function downloadJSON(contents, filename) {
@@ -108,19 +105,16 @@
         " changed specifications, " + changes.readableOnly.length + " readable-form-only, " +
         changes.added.length + " added to scope, " + changes.removed.length +
         " removed from scope; " + changes.unchanged + " unchanged displayed specifications.";
-      results.append(make("p", "Earlier snapshot: " + baseline.report.sourceSnapshot, "fingerprint"),
-        make("p", "Current snapshot: " + data.sourceSnapshot, "fingerprint"));
       if (!changes.changed.length && !changes.readableOnly.length && !changes.added.length && !changes.removed.length) {
-        results.append(make("p", "No displayed specification differences. This is not a semantic equivalence proof or renewed human approval."));
+        results.append(make("p", "No displayed specification differences."));
       }
-      results.append(make("p", "Added and removed mean reachable from this statement, not necessarily created or deleted in the repository. Readable-form-only means known readable fields differ while explicit forms and all other extracted specification data agree, within the same schema and boundary role. It is not a fresh Lean check or a semantic equivalence proof; source warnings and review status remain independent.", "muted"));
+      results.append(make("p", "Added and removed entries compare the statement's dependencies. Readable-form-only differences leave explicit forms unchanged.", "muted"));
       if (changes.schemaChanged) results.append(make("p",
         "Extraction schema changed from " + baseline.report.schemaVersion + " to " + data.schemaVersion +
-        ". Added context displays are extraction differences, not by themselves changes to the physics. The earlier export is not upgraded to a human approval.", "comparison-schema"));
+        ".", "comparison-schema"));
       if (changes.interpretationChanges.length) {
         const context = make("details", undefined, "comparison-interpretation");
-        context.append(make("summary", "Review interpretation changed"),
-          make("p", "Physical scope or source explanation can change while every Lean statement stays the same. Missing earlier context is not evidence of agreement. These changes require review; importing this file supplies no approval."));
+        context.append(make("summary", "Interpretation changed"));
         for (const difference of changes.interpretationChanges) {
           const block = make("section"); block.dataset.path = difference.path.join(".");
           block.append(make("h3", difference.path.join(" / ") || "Complete review interpretation"));
@@ -137,8 +131,7 @@
       }
       if (changes.changedSources.length) {
         const sources = make("details", undefined, "comparison-sources");
-        sources.append(make("summary", changes.changedSources.length + " source, linked-edition or configuration fingerprints changed"),
-          make("p", "Source changes can invalidate reviews even with unchanged displayed specifications. This does not identify an edit as proof-only, and does not cover the unexpanded bodies of external declarations."));
+        sources.append(make("summary", changes.changedSources.length + " source, linked-edition or configuration files changed"));
         const list = make("ul");
         changes.changedSources.forEach(path => list.append(make("li", path))); sources.append(list); results.append(sources);
       }
@@ -188,7 +181,7 @@
       const scopes = comparison.compareScopes(currentInspection, root.root, target);
       status.textContent = scopes.project.shared.length + " shared project declarations; " +
         scopes.project.leftOnly.length + " only in the current argument; " +
-        scopes.project.rightOnly.length + " only in the compared argument. These are scope counts, not review progress.";
+        scopes.project.rightOnly.length + " only in the compared argument.";
       const statements = make("div", undefined, "comparison-pair");
       for (const [label, name] of [["Current argument", scopes.left], ["Compared argument", scopes.right]]) {
         const side = make("section", undefined, "argument-comparison-statement"); side.dataset.root = name;
@@ -293,7 +286,7 @@
   }
   function renderMeaning(grid, node) {
     element("graph-explanation").textContent =
-      "Arrows point from a meaning dependency to its user. This is the focused neighborhood, not the entire graph. Click a node to inspect it; every direct dependency remains available.";
+      "Arrows point from a meaning dependency to its user. Click a declaration to inspect it.";
     const left = column("Meaning depends on"), center = column("Inspecting"), right = column("Used in meanings of");
     const focus = card(selected, true);
     center.append(focus);
@@ -313,12 +306,12 @@
     const users = data.nodes.filter(other => allowed.has(other.name) && other.name !== selected &&
       other.dependencies.includes(selected)).map(other => other.name);
     addNeighbors(users, right, item => edges.push([focus, item]), "users");
-    if (external.has(selected)) center.append(make("p", "Body not expanded. External meaning is not certified here.", "notice"));
+    if (external.has(selected)) center.append(make("p", "External declaration: type only.", "muted"));
     grid.append(left, center, right);
   }
   function renderInference(grid, node) {
     element("graph-explanation").textContent =
-      "All listed hypotheses apply jointly, with the displayed parameters. Supporting declarations show what the proof references, not separately sufficient premises or the paper's narrated route.";
+      "Hypotheses apply jointly. Supporting declarations are proof references.";
     if (!node.statement) {
       grid.append(make("p", "This node is data, a definition, or an unexpanded external declaration. Its meaning is available in the other view.", "notice"));
       return;
@@ -369,7 +362,7 @@
   function renderStatementReferences(detail, node) {
     const disclosure = make("details", undefined, "statement-dependencies");
     disclosure.append(make("summary", "Meaning used by each parameter, hypothesis and conclusion"),
-      make("p", "These are direct references in the elaborated statement, not proof-use edges or independently sufficient assumptions. Follow earlier-binder links for their types and declaration links for definitions and inherited constraints. A hypothesis absent from the conclusion can still be essential to its proof.", "muted"));
+      make("p", "Direct references from the statement's types. Proof-use references are shown separately.", "muted"));
     const parts = node.statement.binders.map((binder, index) => ({
       part: String(index), label: "Binder " + (index + 1) + " (" +
         (binder.hypothesis ? "hypothesis" : "parameter") + "): " + binder.name,
@@ -420,7 +413,7 @@
     if (!context) return;
     const panel = make("details", undefined, "local-statement-context");
     panel.append(make("summary", "Local definitions and their full parameter scope"),
-      make("p", "Entries follow the elaborated forall/let order. Assigned values are definitions, not independent assumptions; later types and values may depend on earlier entries. Nested definitions inside an entry stay inside that expression. The extractor checks reconstruction of the original type; this does not certify its physical interpretation.", "muted"));
+      make("p", "Entries follow forall/let order. Assigned values are definitions; later types and values may depend on earlier entries.", "muted"));
     function references(part, value) {
       const disclosure = make("details", undefined, "local-references");
       disclosure.dataset.localPart = part;
@@ -492,7 +485,7 @@
       return disclosure;
     }
     container.append(make("h3", "Shared constructor parameters"), make("p",
-      "The following field types are read under these parameters and the earlier fields. They come from Lean's elaborated constructor, not a prose summary. All full projection types and inherited structures remain available.", "muted"));
+      "Read each field type under these parameters and the preceding fields.", "muted"));
     const constructor = make("button", context.constructor, "context-constructor");
     constructor.type = "button";
     constructor.onclick = () => mode === "specification" ? inspectExercise(root.root, context.constructor) : navigate(context.constructor);
@@ -548,11 +541,11 @@
     disclosure.dataset.reachable = String(path !== null);
     disclosure.append(make("summary", "Connection to selected statement"));
     if (path === null) {
-      disclosure.append(make("p", "Not in this statement's meaning closure. The page also contains declarations for proof exploration and other selected arguments; no meaning-reference path is asserted here.", "notice"));
+      disclosure.append(make("p", "Outside this statement's meaning dependencies.", "muted"));
     } else {
       disclosure.append(make("p", path.length === 1 ? "This is the selected statement itself." :
         "One shortest meaning-reference path, starting at the selected statement. Each next declaration is a direct specification dependency of the preceding one.", "muted"));
-      disclosure.append(make("p", "This is not a logical implication, a proof-use chain, or a smaller review scope. Other paths and dependencies still matter. External bodies are not traversed.", "muted"));
+      disclosure.append(make("p", "These are type and definition references, not proof steps. External bodies are not traversed.", "muted"));
       const list = make("ol");
       for (const [position, name] of path.entries()) {
         const item = make("li"); item.dataset.declaration = name;
@@ -576,7 +569,7 @@
     const binders = context[local ? "entries" : "binders"];
     const panel = make("details", undefined, "applied-predicates");
     panel.append(make("summary", "One-step predicate expansions in this scope"),
-      make("p", "The extractor substituted the actual arguments into one project definition and kernel-checked definitional equality. No recursive simplification or external unfolding is performed. The original statement, every parameter and local definition, and all other dependencies remain part of the specification. This is not physical validation or a new independent premise.", "muted"));
+      make("p", "Actual arguments substituted into one definition, without recursive or external unfolding.", "muted"));
     for (const entry of expansions.entries) {
       const conclusion = entry.part === "conclusion", position = Number(entry.part);
       const block = make("section", undefined, "applied-predicate");
@@ -613,14 +606,12 @@
   function renderDetailContents(detail, node, proofReferences = true) {
     detail.replaceChildren(make("h2", nameLabel(node.name)), make("code", node.name, "full-name"));
     if (external.has(node.name)) {
-      detail.append(make("p", "External boundary: its declaration type is shown, but its definition and physical interpretation are not reviewed here.", "notice"));
-    } else {
+      detail.append(make("p", "External declaration: type only.", "muted"));
+    } else if (node.review?.status === "reviewed" || node.review?.status === "stale") {
       const review = node.review;
-      const status = review.status === "reviewed" ? "Human review recorded for this exact scope" :
-        review.status === "stale" ? "Prior human review is stale; reconsider this specification" : "Human semantic review pending";
-      detail.append(make("p", status, "review-status " + review.status));
-      const disclosure = make("details");
-      disclosure.append(make("summary", "Review scope and version"), make("p", data.reviewCaveat),
+      const status = review.status === "reviewed" ? "Recorded review" : "Recorded review is stale";
+      const disclosure = make("details", undefined, "review-record");
+      disclosure.append(make("summary", status, "review-status " + review.status),
         make("code", review.fingerprint, "fingerprint"));
       if (review.record) disclosure.append(make("p", review.record.reviewer + " | " + review.record.reviewedAt),
         make("p", review.record.evidence));
@@ -639,8 +630,7 @@
     detail.append(make("p", "Declaration kind: " + kindLabel(node), "declaration-kind"));
     detail.append(make("p", "Module: " + node.module, "muted"));
     const nameContext = make("details", undefined, "name-context");
-    nameContext.append(make("summary", "Lean name context"),
-      make("p", "Readable forms use Lean's name resolution, including ambiguity and local-variable checks. Explicit Lean arguments retain fully qualified names without the additional opens.", "muted"));
+    nameContext.append(make("summary", "Lean name context"));
     for (const command of ["namespace " + (data.displayNamespace || data.module),
       ...(data.displayOpenNamespaces || []).map(namespace => "open " + namespace)]) {
       const line = make("p");
@@ -648,18 +638,10 @@
       nameContext.append(line);
     }
     detail.append(nameContext);
-    const sourcePath = data.moduleSources?.[node.module] ||
-      (node.module.startsWith("PhysicsLogic.") ? node.module.replaceAll(".", "/") + ".lean" : null);
-    if (sourcePath) {
-      const link = make("a", "Open Lean source" + (node.sourceLine ? " (line " + node.sourceLine + ")" : ""));
-      link.href = "../../" + sourcePath.split("/").map(encodeURIComponent).join("/");
-      detail.append(link);
-    }
     if (node.statement) {
       const breakdown = make("details", undefined, "statement-breakdown");
       breakdown.append(make("summary", "Statement breakdown: all " + node.statement.binders.length +
-        " parameters and hypotheses, then the conclusion"),
-        make("p", "This repeats the exact statement above in binder order. All hypotheses are joint requirements, not independently sufficient inputs.", "muted"));
+        " parameters and hypotheses, then the conclusion"));
       const table = make("table", undefined, "statement-binders");
       const header = make("tr");
       const columns = ["Binder", "Kind", "Exact type"];
@@ -711,10 +693,6 @@
   function renderSpecification() {
     const specification = element("specification");
     specification.replaceChildren(make("h2", "Complete project specification"));
-    specification.append(make("p", root.declarations.length + " project declarations and " +
-      root.externalBoundaries.length + " external boundaries for the selected statement. " +
-      "Every project type, data or predicate body and structure field is shown below. Repeated statement breakdowns are expandable and retain every binder and conclusion; proof implementations are excluded.", "specification-scope"));
-    specification.append(make("p", "Groups are ordered with project dependencies first. Mutually referencing declarations are kept together; this is not the paper's historical argument order or a claim of circular reasoning. External types are listed separately with unexpanded bodies. This view does not certify the interpretation or cover the entire original paper.", "notice"));
     const names = [...root.meaningGroups.flatMap(group => group.declarations), ...root.externalBoundaries];
     const anchors = new Map(names.map((name, index) => [name, "specification-declaration-" + index]));
     const contents = make("details", undefined, "specification-contents");
@@ -754,8 +732,7 @@
       specification.append(section);
     }
     const boundaries = make("section", undefined, "specification-boundaries");
-    boundaries.append(make("h2", "External mathematical boundaries"),
-      make("p", "Only their elaborated types are shown. Their definitions and interpretation are not certified here.", "notice"));
+    boundaries.append(make("h2", "External declarations (types only)"));
     for (const name of root.externalBoundaries) entry(name, boundaries);
     specification.append(boundaries);
   }
@@ -763,7 +740,7 @@
     const query = element("search").value.toLowerCase();
     const names = [...root.proofDeclarations, ...root.proofExternalBoundaries].filter(name => name.toLowerCase().includes(query));
     const list = element("inventory-list"); list.replaceChildren();
-    element("inventory-count").textContent = names.length + " matching declarations; external boundaries are explicitly marked.";
+    element("inventory-count").textContent = names.length + " matches";
     addNeighbors(names, list, () => {}, "declarations");
   }
   function renderExercises() {
@@ -797,14 +774,13 @@
   }
   function render() {
     const node = get(selected);
-    element("scope").textContent = root.declarations.length + " project declarations determine the root's meaning; " +
-      root.proofDeclarations.length + " including proof implementation; " + root.externalBoundaries.length +
-      " external meaning boundaries. Root axioms: " + (root.axioms.join(", ") || "none") + ".";
+    element("scope").textContent = "";
+    element("scope").hidden = true;
     element("root-picker").value = root.root;
     const additional = data.primaryRoot && root.root !== data.primaryRoot;
     element("argument-kind").hidden = !additional;
     element("argument-kind").textContent = additional ?
-      "Additional selected statement. Its source attribution and role are described in the review scope and exercises; selection order does not classify it as a source claim or a diagnostic. Human review remains separate." : "";
+      "Additional statement." : "";
     if (additional) {
       const back = make("a", "Return to review exercises"); back.href = "#exercises";
       element("argument-kind").append(make("br"), back);
@@ -821,7 +797,7 @@
     svg.setAttribute("aria-hidden", "true"); diagram.append(svg);
     const grid = make("div", undefined, "graph-grid"); diagram.append(grid);
     if (complete) {
-      element("graph-explanation").textContent = "Full project meaning closure of the selected argument, without a neighborhood limit. Viewing a declaration does not record a human review.";
+      element("graph-explanation").textContent = "All meaning dependencies of the selected statement.";
       renderSpecification();
     } else {
       if (mode === "meaning") renderMeaning(grid, node); else renderInference(grid, node);
@@ -886,7 +862,7 @@
     try {
       synchronizeNotes([notebook.create(data, selected, root.root, element("note-kind").value, element("note-text").value)]);
       drafts.delete(root.root + "\0" + selected);
-      noteMessage = "Entry added to the notebook. Human review status is unchanged.";
+      noteMessage = "Entry added to the notebook.";
     } catch (error) { noteMessage = "Note not added: " + error.message; }
     renderNotebook();
   };
@@ -896,7 +872,7 @@
     catch (error) { storageUncertain = true; warning = " Storage merge failed; exporting the entries retained in this tab. " + error.message; }
     try {
       downloadJSON(notebook.encode(notes), "physicslogic-inspection-notebook-" + new Date().toISOString().slice(0, 10) + ".json");
-      noteMessage = "Notebook export requested. Entries remain reader-authored notes, not review approvals." + warning;
+      noteMessage = "Notebook export requested." + warning;
     } catch (error) { noteMessage = "Export failed: " + error.message; }
     renderNotebook();
   };
@@ -908,7 +884,7 @@
       const contents = await file.text();
       if (sequence !== noteUploadSequence) return;
       synchronizeNotes(notebook.decode(contents));
-      noteMessage = "Notebook merged without replacing existing entries. No human review approvals were imported.";
+      noteMessage = "Notebook merged without replacing existing entries.";
     } catch (error) {
       if (sequence !== noteUploadSequence) return;
       noteMessage = "Import rejected: " + error.message;

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPendingReview, assertAllPendingReviews, assertSourceOwnership } from "./test_semantic_review_status.mjs";
 import { createRequire } from "node:module";
 import { readFile, readdir, mkdir, mkdtemp, writeFile, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -35,7 +36,10 @@ async function checkReviewPresentation(page, paths) {
     const node = report.nodes.find(item => item.name === selected.root);
     const reviews = report.nodes.map(item => item.review);
     assert.equal(await page.locator("#review-scope > p").textContent(), report.interpretationContext.scope);
-    assert.match(await page.locator("header > .notice").textContent(), /Human semantic review is pending/);
+    await assertAllPendingReviews(page);
+    assert.equal(await page.locator("header > .notice").count(), 0);
+    assert.equal(await page.locator('#detail a[href*=".lean"]').count(), 0);
+    assert.ok(!(await page.locator("footer").textContent()).includes(report.sourceSnapshot));
     await page.locator("#review-scope > summary").focus();
     await page.keyboard.press("Enter");
     assert.equal(await page.locator("#review-scope > p").isVisible(), true);
@@ -373,7 +377,8 @@ async function checkCompleteSpecifications(page, paths) {
           if (entry.boundary) assert.deepEqual(entry.reviews, []);
           else {
             assert.deepEqual(entry.dependencies, node.dependencies.map(name => ({ name, target: name })));
-            assert.deepEqual(entry.reviews, ["Human semantic review pending"]);
+            assert.equal(node.review.status, "pending", node.name);
+            assert.deepEqual(entry.reviews, []);
           }
         }
       }
@@ -436,8 +441,7 @@ async function checkMeaningPathNavigation(page, screenshots) {
         assert.equal(link.accessible, "Inspect meaning-path declaration " + link.name);
         assert.equal(link.visible, true); assert.equal(link.clipped, false); assert.ok(link.size >= 13);
       }
-      assert.match(await page.locator("#detail .meaning-path").textContent(), /not a logical implication/);
-      assert.match(await page.locator("#detail .meaning-path").textContent(), /Other paths and dependencies still matter/);
+      assert.match(await page.locator("#detail .meaning-path").textContent(), /type and definition references, not proof steps/);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     }
     await page.locator("#explicit").uncheck();
@@ -467,7 +471,7 @@ async function checkMeaningPathNavigation(page, screenshots) {
     if (name === proofOnly) {
       assert.equal(await disclosure.getAttribute("data-reachable"), "false");
       assert.equal(await disclosure.locator("li").count(), 0);
-      assert.match(await disclosure.textContent(), /no meaning-reference path is asserted/);
+      assert.match(await disclosure.textContent(), /Outside this statement's meaning dependencies/);
     } else {
       assert.equal(await disclosure.getAttribute("data-reachable"), "true");
       assert.equal(await disclosure.locator("li").last().getAttribute("data-boundary"), "true");
@@ -621,7 +625,7 @@ async function checkExtractionComparison(page, layout, fixturePath) {
     [variants.before.nodes.find(node => node.name === "Stray.Law").body,
       layout.nodes.find(node => node.name === "Stray.Law").body]);
   assert.equal(await readableLaw.locator('section[data-path="explicitBody"]').count(), 0);
-  assert.match(await page.locator("#comparison-results").textContent(), /not a fresh Lean check/);
+  assert.equal(await page.locator("#comparison-results > .fingerprint").count(), 0);
   await page.setViewportSize({ width: 1440, height: 1100 });
   if (screenshots) await readableLaw.screenshot({ path: resolve(screenshots, "readable-only-comparison-desktop.png") });
   await page.setViewportSize({ width: 320, height: 844 });
@@ -632,8 +636,10 @@ async function checkExtractionComparison(page, layout, fixturePath) {
   await upload(JSON.stringify({ format: "physicslogic-review-extraction", version: 1, report: readableSourceChange }));
   assert.match(await page.locator("#comparison-status").textContent(), /0 changed specifications, [1-9]\d* readable-form-only/);
   assert.equal(await page.locator(".comparison-sources").count(), 1);
-  assert.match(await page.locator(".comparison-sources").textContent(), /Source changes can invalidate reviews/);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  assert.deepEqual((await page.locator(".comparison-sources li").allTextContents()).sort(),
+    Object.keys({ ...layout.sourceFiles, ...readableSourceChange.sourceFiles })
+      .filter(path => layout.sourceFiles[path] !== readableSourceChange.sourceFiles[path]).sort());
+  await assertPendingReview(page);
   const legacy = structuredClone(layout); legacy.schemaVersion = 4;
   legacy.nodes.forEach(node => {
     for (const key of ["structureContext", "constructorTelescope", "constructorInductive", "constructorParameters", "constructorFields", "localStatementContext", "appliedPredicates"]) delete node[key];
@@ -641,7 +647,7 @@ async function checkExtractionComparison(page, layout, fixturePath) {
   });
   await upload(JSON.stringify({ format: "physicslogic-review-extraction", version: 1, report: legacy }));
   assert.match(await page.locator(".comparison-schema").textContent(), /schema changed from 4 to 7/);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  await assertPendingReview(page);
   const encodedVariant = JSON.stringify({ format: "physicslogic-review-extraction", version: 1, report: variants.after });
   await upload(encodedVariant);
   const law = page.locator('.comparison-change[data-declaration="Stray.Law"]');
@@ -665,7 +671,7 @@ async function checkExtractionComparison(page, layout, fixturePath) {
   await upload(JSON.stringify({ format: "physicslogic-review-extraction", version: 1, report: malicious }));
   await page.locator('.comparison-change[data-declaration="Stray.Law"] > summary').click();
   assert.equal(await page.locator("#comparison-panel img").count(), 0);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  await assertPendingReview(page);
   await upload(exported.replace('"version":1', '"version":1,"version":1'));
   assert.match(await page.locator("#comparison-status").textContent(), /Comparison rejected/);
   assert.equal(await page.locator("#comparison-status").getAttribute("role"), "alert");
@@ -687,8 +693,9 @@ async function checkArgumentScopes(page, paths) {
     assert.ok(names.every(name => /^(Main review statement|Additional statement): /.test(name)));
     assert.ok(names.every(name => !/^(Diagnostic|Physics argument): /.test(name)));
     await page.locator("#argument-comparison > summary").click();
-    assert.match(await page.locator("#argument-comparison").textContent(), /may be instantiated differently/);
-    assert.match(await page.locator("#argument-comparison").textContent(), /not a set of independent assumptions/);
+    const comparisonCaveat = (await page.locator("#argument-comparison").textContent()).replace(/\s+/g, " ");
+    assert.match(comparisonCaveat, /may be instantiated differently/);
+    assert.match(comparisonCaveat, /differences do not establish equivalence or implication/);
     for (const [position, first] of report.roots.entries()) {
       const second = report.roots[(position + 1) % report.roots.length];
       await page.locator("#root-picker").selectOption(first.root);
@@ -713,7 +720,7 @@ async function checkArgumentScopes(page, paths) {
         }
       }
       if (first.root !== report.primaryRoot)
-        assert.match(await page.locator("#argument-kind").textContent(), /selection order does not classify/);
+        assert.match(await page.locator("#argument-kind").textContent(), /^Additional statement\./);
       pairs++;
     }
     const first = report.roots[0], second = report.roots[1];
@@ -813,7 +820,7 @@ async function checkStatementReferenceLinks(page, paths) {
   const boundaryName = await boundary.getAttribute("data-declaration");
   await boundary.click();
   assert.equal(await page.locator("#detail > .full-name").textContent(), boundaryName);
-  assert.match(await page.locator("#detail").textContent(), /External boundary/);
+  assert.match(await page.locator("#detail").textContent(), /External declaration: type only/);
   assert.equal(await page.locator("#detail .review-status").count(), 0);
   await page.locator("#back").click();
   await page.locator("#inference-view").click();
@@ -836,9 +843,10 @@ async function checkPaperSpecificPages(page, errors) {
   await page.waitForSelector('html[data-semantic-graph-ready="true"]');
   await page.waitForSelector('#diagram path[marker-end]', { state: "attached" });
   assert.equal(await page.locator("#detail > .full-name").textContent(), rootNode.name);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  await assertPendingReview(page);
   assert.ok(await page.locator('#diagram path[marker-end]').count() > 0);
-  assert.ok((await page.locator("#scope").textContent()).startsWith(data.roots[0].declarations.length + " project declarations"));
+  assert.equal(await page.locator("#scope").isVisible(), false);
+  assert.deepEqual(await page.locator("#graph-data").evaluate(script => JSON.parse(script.textContent).roots[0].axioms), data.roots[0].axioms);
   if (screenshots) await page.screenshot({ path: resolve(screenshots, "semantic-graph-desktop.png") });
   await page.locator('#diagram button[data-declaration="' + prefix + 'Reachable"]').click();
   assert.equal(await page.locator("#detail > .full-name").textContent(), prefix + "Reachable");
@@ -858,7 +866,7 @@ async function checkPaperSpecificPages(page, errors) {
   await page.locator("#inventory > summary").click();
   await page.locator("#search").fill("Real.sqrt");
   await page.locator('#inventory-list button[data-declaration="Real.sqrt"]').click();
-  assert.match(await page.locator("#detail .notice").textContent(), /External boundary/);
+  assert.match(await page.locator("#detail").textContent(), /External declaration: type only/);
   assert.equal(await page.locator("#detail .review-status").count(), 0);
   await page.locator("#home").click();
   await page.locator("#explicit").uncheck();
@@ -882,7 +890,7 @@ async function checkPaperSpecificPages(page, errors) {
   assert.equal(await page.locator("#detail > pre").nth(1).textContent(), data.nodes.find(node => node.name === alternative).body);
   assert.equal(await page.locator("#argument-kind").isVisible(), true);
   assert.equal(await page.locator("#argument-kind a").getAttribute("href"), "#exercises");
-  assert.ok((await page.locator('#detail > a').getAttribute("href")).endsWith("tests/semantic_review/RadiationSemanticChallenges.lean"));
+  await assertSourceOwnership(page, "tests/semantic_review/RadiationSemanticChallenges.lean");
   await page.locator("#back").click();
   assert.equal(await page.locator("#detail > .full-name").textContent(), rootNode.name);
   assert.equal(await page.locator("#argument-kind").isVisible(), false);
@@ -896,7 +904,7 @@ async function checkPaperSpecificPages(page, errors) {
       assert.equal(await page.locator("#detail > .full-name").textContent(), name);
       assert.equal(await page.locator("#root-picker").inputValue(), name);
       assert.equal(await section.locator("details").getAttribute("open"), "");
-      assert.match(await page.locator("#argument-kind").textContent(), /selection order does not classify/);
+      assert.match(await page.locator("#argument-kind").textContent(), /^Additional statement\./);
       await page.locator("#explicit").check();
       assert.equal(await section.locator("details > pre").nth(index).textContent(), node.explicitType);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
@@ -931,7 +939,7 @@ async function checkPaperSpecificPages(page, errors) {
         await page.locator("#explicit").setChecked(explicit);
         assert.equal(await page.locator("#detail > pre").nth(1).textContent(),
           explicit ? expected.explicitBody : expected.body);
-        assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+        await assertPendingReview(page);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
       }
       await page.locator("#explicit").uncheck();
@@ -954,7 +962,7 @@ async function checkPaperSpecificPages(page, errors) {
         await page.locator("#explicit").setChecked(explicit);
         assert.equal(await page.locator("#detail > pre").first().textContent(),
           explicit ? expected.explicitType : expected.type);
-        assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+        await assertPendingReview(page);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
       }
       await page.locator("#explicit").uncheck();
@@ -994,8 +1002,8 @@ async function checkPaperSpecificPages(page, errors) {
   await page.locator('#exercise-list > section[data-exercise="empty-information"] [data-declaration="' + uniform + '"]').click();
   assert.equal(await page.locator("#detail > .full-name").textContent(), uniform);
   assert.equal(await page.locator("#detail > pre").nth(1).textContent(), forecast.nodes.find(node => node.name === uniform).body);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
-  assert.ok((await page.locator('#detail > a').getAttribute("href")).endsWith("PhysicsLogic/Paradigm/Dynamics.lean"));
+  await assertPendingReview(page);
+  await assertSourceOwnership(page, "PhysicsLogic/Paradigm/Dynamics.lean");
   await page.locator("#back").click();
   assert.equal(await page.locator("#detail > .full-name").textContent(), forecast.primaryRoot);
   if (screenshots) await page.screenshot({ path: resolve(screenshots, "uniform-forecast-desktop.png") });
@@ -1023,8 +1031,8 @@ async function checkPaperSpecificPages(page, errors) {
       assert.equal(await page.locator("#detail > .full-name").textContent(), name);
       const source = name.startsWith("PhysicsLogic.Paradigm.Dynamics.")
         ? "PhysicsLogic/Paradigm/Dynamics.lean" : "tests/consumer/PhysicsLogicConsumer/ClassicalDynamics.lean";
-      assert.ok((await page.locator('#detail > a').getAttribute("href")).endsWith(source));
-      assert.match(await page.locator("#argument-kind").textContent(), /selection order does not classify/);
+      await assertSourceOwnership(page, source);
+      assert.match(await page.locator("#argument-kind").textContent(), /^Additional statement\./);
       for (const explicit of [false, true]) {
         await page.locator("#explicit").setChecked(explicit);
         assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1055,8 +1063,8 @@ async function checkPaperSpecificPages(page, errors) {
   assert.equal(await page.locator("#exercise-list > section").count(), 8);
   assert.equal(await page.locator('nav[aria-label="Review arguments"] a').count(), REVIEW_PAGE_COUNT);
   assert.match(await page.locator("header").textContent(), /not a counterexample for strictly positive continuum densities/);
-  assert.equal(await page.getByRole("link", { name: "Definition-only Lean contracts" }).getAttribute("href"),
-    "../../tests/semantic_review/CheckDensityDefinitions.lean");
+  assert.equal(await page.locator('a[href="../../tests/semantic_review/CheckDensityDefinitions.lean"]').textContent(),
+    "Characterizations of the physical model");
   await page.locator("#inventory > summary").click();
   const densityModel = "PhysicsLogic.Framework.GroundDensityModel";
   await page.locator("#search").fill(densityModel);
@@ -1077,12 +1085,12 @@ async function checkPaperSpecificPages(page, errors) {
       assert.equal(await section.locator("details > pre").nth(index).textContent(), node.type);
       await section.locator('[data-root="' + name + '"]').click();
       assert.equal(await page.locator("#detail > .full-name").textContent(), name);
-      assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
-      assert.match(await page.locator("#argument-kind").textContent(), /selection order does not classify/);
+      await assertPendingReview(page);
+      assert.match(await page.locator("#argument-kind").textContent(), /^Additional statement\./);
       const expectedSource = name.startsWith("PhysicsLogic.Framework.")
         ? "PhysicsLogic/Framework/DensityFunctional.lean"
         : "tests/consumer/PhysicsLogicConsumer/CondensedMatter/DensityVariational.lean";
-      assert.ok((await page.locator('#detail > a').getAttribute("href")).endsWith(expectedSource));
+      await assertSourceOwnership(page, expectedSource);
       if (exercise.id === "primitive-readback") {
         await page.locator("#inference-view").click();
         assert.equal(await page.locator("#diagram .hypothesis").count(), 0);
@@ -1177,11 +1185,11 @@ async function checkPaperSpecificPages(page, errors) {
       assert.equal(await section.locator("details > pre").nth(index).textContent(), node.type);
       await section.locator('[data-root="' + name + '"]').click();
       assert.equal(await page.locator("#detail > .full-name").textContent(), name);
-      assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
-      assert.match(await page.locator("#argument-kind").textContent(), /selection order does not classify/);
+      await assertPendingReview(page);
+      assert.match(await page.locator("#argument-kind").textContent(), /^Additional statement\./);
       const sourcePath = node.module === "ResidualInferenceChallenges"
         ? "tests/semantic_review/ResidualInferenceChallenges.lean" : "PhysicsLogic/Papers/PenziasWilson1965.lean";
-      assert.ok((await page.locator("#detail > a").getAttribute("href")).endsWith(sourcePath));
+      await assertSourceOwnership(page, sourcePath);
       if (exercise.id === "interval-specification") {
         assert.equal(await page.locator("#diagram .hypothesis").count(), 0);
         assert.equal(await page.locator("#detail table tr").count(), 4);
@@ -1255,7 +1263,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = quotient.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     assert.equal(await page.locator("#diagram .hypothesis").count(), node.statement.binders.filter(item => item.hypothesis).length);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
@@ -1295,7 +1303,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = comparison.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1337,7 +1345,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = bell.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1389,7 +1397,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = ordered.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1482,7 +1490,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = measurement.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1526,7 +1534,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = representation.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1760,7 +1768,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = typicality.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1809,7 +1817,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = dgzTime.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1878,7 +1886,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = witten.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -1953,7 +1961,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = bethe.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2028,7 +2036,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = observers.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2120,7 +2128,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = cosmic.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2170,7 +2178,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = layerReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2220,7 +2228,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = onsagerReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2279,7 +2287,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = coarseReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2381,7 +2389,7 @@ async function checkPaperSpecificPages(page, errors) {
   assert.deepEqual(await nameContext.locator("code").allTextContents(),
     ["namespace " + hubbleCalibration, ...hubbleReport.displayOpenNamespaces.map(name => "open " + name)]);
   assert.equal(await nameContext.locator("p > code").count(), 4);
-  assert.match(await nameContext.textContent(), /ambiguity and local-variable checks/);
+  assert.equal(await nameContext.locator("p:not(:has(code))").count(), 0);
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1100 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
@@ -2400,7 +2408,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = hubbleReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2521,7 +2529,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = invarianceReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2565,7 +2573,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of frequencyReport.roots) {
     const node = frequencyReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2620,7 +2628,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of workTailReport.roots) {
     const node = workTailReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2659,7 +2667,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of stateReport.roots) {
     const node = stateReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2725,7 +2733,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of unitaryReport.roots) {
     const node = unitaryReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2765,7 +2773,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of phaseRecoveryReport.roots) {
     const node = phaseRecoveryReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2810,7 +2818,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of lightConeReport.roots) {
     const node = lightConeReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -2881,7 +2889,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of thermalProbeReport.roots) {
     const node = thermalProbeReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -3039,7 +3047,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of calibrationReport.roots) {
     const node = calibrationReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -3096,7 +3104,7 @@ async function checkPaperSpecificPages(page, errors) {
   for (const selected of localityReport.roots) {
     const node = localityReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -3441,7 +3449,7 @@ async function checkPaperSpecificPages(page, errors) {
       assert.match(node.type, /leading correction/);
     }
     await page.locator("#root-picker").selectOption(selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -3795,7 +3803,7 @@ async function checkPaperSpecificPages(page, errors) {
     [changedScope, nuclearReport.interpretationContext.scope]);
   assert.equal(await interpretationChange.locator("img").count(), 0);
   assert.equal(await page.evaluate(() => globalThis.physicslogicInterpretationProbe), undefined);
-  assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+  await assertPendingReview(page);
   for (const [width, label] of [[1440, "desktop"], [390, "mobile"]]) {
     await page.setViewportSize({ width, height: 1100 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
@@ -3829,7 +3837,7 @@ async function checkPaperSpecificPages(page, errors) {
     await page.locator("#root-picker").selectOption(selected.root);
     const node = gaugeReport.nodes.find(n => n.name === selected.root);
     assert.equal(await page.locator("#detail > pre").first().textContent(), node.type);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     await page.locator("#explicit").check();
     assert.equal(await page.locator("#detail > pre").first().textContent(), node.explicitType);
     await page.locator("#explicit").uncheck();
@@ -3898,7 +3906,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = bohmReport.nodes.find(n => n.name === selected.root);
     assert.equal(node.statement.binders.filter(b => b.hypothesis).length, 0);
     assert.equal(await page.locator("#detail > pre").first().textContent(), node.type);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     await page.locator("#explicit").check();
     assert.equal(await page.locator("#detail > pre").first().textContent(), node.explicitType);
     await page.locator("#explicit").uncheck();
@@ -3948,7 +3956,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = gaugeCurrentReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -3989,7 +3997,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = spacetimeReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -4026,7 +4034,7 @@ async function checkPaperSpecificPages(page, errors) {
       assert.equal(await page.locator("#detail > pre").first().textContent(), node.type);
       assert.equal(await page.locator("#detail > pre").nth(1).textContent(), node.body);
     }
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
   }
   console.log("Spacetime-redescription browser checks passed: eleven exact statements, three exercises, two actual inverse chart maps, inherited comparison scope, passive identity and active interval preservation without identity, pending human review.");
   const selectedAutonomyPath = resolve(root, "docs/review/SelectedBehaviorAutonomy.html");
@@ -4044,7 +4052,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = selectedAutonomyReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -4081,7 +4089,7 @@ async function checkPaperSpecificPages(page, errors) {
     await page.locator(`#inventory-list button[data-declaration="${qualified}"]`).click();
     assert.equal(await page.locator("#detail > pre").first().textContent(), node.type);
     assert.equal(await page.locator("#detail > pre").nth(1).textContent(), node.body);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
   }
   console.log("Selected-autonomy browser checks passed: thirteen exact statements, four exercises, actual three-coordinate propagator and retained pair, literal realization relations, selected-time criterion, reduction with nonunique microstate recovery, closed pair and nonclosed position, pending human review.");
   const periodicSamplingPath = resolve(root, "docs/review/PeriodicSampling.html");
@@ -4102,7 +4110,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = periodicReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -4175,7 +4183,7 @@ async function checkPaperSpecificPages(page, errors) {
     await page.locator(`#inventory-list button[data-declaration="${qualified}"]`).click();
     assert.equal(await page.locator("#detail > pre").first().textContent(), node.type);
     assert.equal(await page.locator("#detail > pre").nth(1).textContent(), node.body);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
   }
   await page.locator("#root-picker").selectOption(samplingUniform + "pointwise_control_does_not_give_a_parameter_independent_burn_in");
   await page.locator("#search").fill(samplingUniform + "lawComparison");
@@ -4203,7 +4211,7 @@ async function checkPaperSpecificPages(page, errors) {
     const node = rejectedReport.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -4256,7 +4264,7 @@ async function checkPaperSpecificPages(page, errors) {
       assert.equal(await page.locator("#detail > pre").nth(1).textContent(), explicit ? node.explicitBody : node.body);
     }
     await page.locator("#explicit").uncheck();
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
   }
   console.log("Rejected-move browser checks passed: sixteen exact statements, six exercises, twelve literal definitions, actual Boltzmann acceptance, retained rejection mass, normalized first-acceptance and survival probabilities, positive conditioning event, biased stationary event law, distinct convergent limits, inverse-rate correction, pending human review.");
   const scfEnergyPath = resolve(root, "docs/review/SelfConsistentEnergy.html");
@@ -4477,7 +4485,8 @@ async function checkPaperSpecificPages(page, errors) {
   assert.ok(!actualFitRoot.declarations.some(name => name.includes("CombinationOnlyFitContext")));
   assert.ok(actualFitRoot.proofDeclarations.includes(pionPrefix +
     "PionAmplitudeJet.subleading_contact_prediction_eq_iff_combination_eq"));
-  assert.match(await page.locator("header > .notice").textContent(), /Human semantic review is pending/);
+  await assertAllPendingReviews(page);
+  assert.equal(await page.locator("header > .notice").count(), 0);
   console.log("Pion counterterm review exposes the complete coefficient/RG core and the larger unreviewed adapter separately.");
   await checkCompactFieldTables(page);
   const reviewPaths = [path, forecastPath, densityPath, residualPath, quotientPath, comparisonPath, bellPath,

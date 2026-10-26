@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPendingReview } from "./test_semantic_review_status.mjs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -15,7 +16,7 @@ export async function checkSCFEnergy(page, path, screenshots) {
     const node = report.nodes.find(item => item.name === selected.root);
     await page.locator("#root-picker").selectOption(selected.root);
     assert.equal(await page.locator("#detail > .full-name").textContent(), selected.root);
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
     for (const explicit of [false, true]) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").first().textContent(), explicit ? node.explicitType : node.type);
@@ -58,7 +59,7 @@ export async function checkSCFEnergy(page, path, screenshots) {
       await page.locator("#explicit").setChecked(explicit);
       assert.equal(await page.locator("#detail > pre").nth(1).textContent(), explicit ? node.explicitBody : node.body);
     }
-    assert.match(await page.locator("#detail .review-status").textContent(), /pending/);
+    await assertPendingReview(page);
   }
   console.log("SCF energy browser checks passed: fourteen exact statements, six exercises, actual Hermitian Hartree operators and ground updates, normalized density cycle despite constant energies, exact input/output energy defect and residual bound, selected positive-definite scope, definition inspection, both printing modes and mobile layout; human review remains pending.");
 }
